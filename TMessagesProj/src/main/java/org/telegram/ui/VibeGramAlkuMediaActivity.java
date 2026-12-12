@@ -21,7 +21,7 @@ import org.telegram.utils.recorder.round.RoundVideoSession;
 /** AlkuGram-inspired settings, wired to native VibeGram engines and the ported music equalizer. */
 public final class VibeGramAlkuMediaActivity extends UniversalFragment {
     private static SharedPreferences glass() { return ApplicationLoader.applicationContext.getSharedPreferences("vibegram_glass", Context.MODE_PRIVATE); }
-    @Override protected CharSequence getTitle() { return "AlkuGram Media & Glass"; }
+    @Override protected CharSequence getTitle() { return "VibeGram Media & Glass"; }
     @Override public void onResume() { super.onResume(); if (listView != null && listView.adapter != null) listView.adapter.update(false); }
     @Override protected void fillItems(ArrayList<UItem> items, UniversalAdapter adapter) {
         items.add(UItem.asHeader("Liquid Glass"));

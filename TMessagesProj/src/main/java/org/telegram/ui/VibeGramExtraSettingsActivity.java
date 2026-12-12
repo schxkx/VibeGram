@@ -53,7 +53,7 @@ public final class VibeGramExtraSettingsActivity extends UniversalFragment {
             add(items,4); add(items,5);
             items.add(UItem.asHeader("Bedienung"));
             add(items,6); add(items,7); add(items,8);
-            items.add(UItem.asHeader("AlkuGram-Extras"));
+            items.add(UItem.asHeader("VibeGram-Extras"));
             add(items,9); add(items,10);
             items.add(UItem.asShadow("Avatarzähler verwenden nur den ungelesenen Stand des eigenen Accounts. Neue Bottom-Sheets erhalten 38 dp Ecken und einen Griff."));
             items.add(UItem.asShadow("Änderungen an bereits geöffneten Ansichten werden ggf. erst nach erneutem Öffnen der App sichtbar. Die Story- und Nachrichtenfunktionen bleiben über andere native Menüs erreichbar."));

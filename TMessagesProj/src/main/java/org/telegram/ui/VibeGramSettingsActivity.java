@@ -74,8 +74,8 @@ public final class VibeGramSettingsActivity extends UniversalFragment {
         items.add(MenuRow.Factory.of(UZBEK_EXTRAS, R.drawable.msg_customize, "Vibe Extras"));
         items.add(UItem.asHeader("Erscheinungsbild & Medien"));
         items.add(MenuRow.Factory.of(APPEARANCE_EXTRAS, R.drawable.msg_gallery, "Design & Chatliste"));
-        items.add(MenuRow.Factory.of(ALKU_STYLE, R.drawable.msg_customize, "AlkuGram Design"));
-        items.add(MenuRow.Factory.of(ALKU_MEDIA, R.drawable.msg_calls_regular, "AlkuGram Media & Glass"));
+        items.add(MenuRow.Factory.of(ALKU_STYLE, R.drawable.msg_customize, "VibeGram Design"));
+        items.add(MenuRow.Factory.of(ALKU_MEDIA, R.drawable.msg_calls_regular, "VibeGram Media & Glass"));
         items.add(MenuRow.Factory.of(SPECIALS, R.drawable.msg_premium_liststar, "VibeGram Specials"));
         items.add(MenuRow.Factory.of(TEXT_AUDIO, R.drawable.msg_edit, "Text zu Audio"));
         items.add(UItem.asHeader("Chats & Datenschutz"));
