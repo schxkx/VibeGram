@@ -41,7 +41,7 @@ public final class VibeGramAdvanced {
     }
 
     public static void setWebShortcut(String value) {
-        if (ApplicationLoader.applicationContext != null && (value.isEmpty() || validWebShortcut(value))) {
+        if (ApplicationLoader.applicationContext != null && value != null && (value.isEmpty() || validWebShortcut(value))) {
             prefs().edit().putString("web_shortcut", value).apply();
         }
     }
@@ -78,6 +78,8 @@ public final class VibeGramAdvanced {
     }
 
     public static void setPreviewRule(String value) {
+        if (ApplicationLoader.applicationContext == null) return;
+        value = value == null ? "" : value;
         compilePreviewPattern(value);
         prefs().edit().putString("preview_regex", value).apply();
     }
@@ -102,7 +104,11 @@ public final class VibeGramAdvanced {
         return pattern != null && pattern.matcher(text.subSequence(0, Math.min(256, text.length())).toString()).find();
     }
     public static void exportText(Context context, String text, boolean png) {
-        if (Build.VERSION.SDK_INT < 29 || text == null || text.isEmpty()) return;
+        if (context == null || text == null || text.isEmpty()) return;
+        if (Build.VERSION.SDK_INT < 29) {
+            Toast.makeText(context, "Export benötigt Android 10 oder neuer", Toast.LENGTH_LONG).show();
+            return;
+        }
         final Context app = context.getApplicationContext();
         Utilities.globalQueue.postRunnable(() -> {
             Uri uri = null;
