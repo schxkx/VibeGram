@@ -308,7 +308,7 @@ public class ProfileActionsView extends View {
             float savedWidth = paint.getStrokeWidth();
             paint.setStyle(Paint.Style.STROKE);
             paint.setStrokeWidth(dpf2(1f));
-            paint.setColor(Theme.isCurrentThemeDark() ? 0x38DFE9F6 : 0x408495AA);
+            paint.setColor(Theme.isCurrentThemeDark() ? 0x30E6E9EE : 0x408495AA);
             paint.setAlpha((int)(paint.getAlpha() * action.getAlpha() * alphaFraction1));
             canvas.drawRoundRect(AndroidUtilities.rectTmp, r, r, paint);
             paint.setColor(savedColor);

@@ -3881,6 +3881,13 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
         return drawArchive && (currentDialogFolderId != 0 || isTopic && forumTopic != null && forumTopic.id == 1) && translationX == 0 && archivedChatsDrawable != null;
     }
 
+    private final Paint vibeGramRowGlass = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private boolean useVibeGramRowGlass() {
+        return Theme.isVibeGramDarkGlass() && parentFragment != null && currentDialogFolderId == 0
+                && !isTopic && !isSelected && translationX == 0f && cornerProgress == 0f
+                && rightFragmentOpenedProgress == 0f && collapseOffset == 0f;
+    }
+
     private GradientDrawable archiveFadeGradientDrawable;
     private int archiveFadeGradientDrawableColor;
 
@@ -4112,6 +4119,16 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
             gtx += translationX;
         }
 
+        if (useVibeGramRowGlass() && getMeasuredWidth() > dp(12) && getMeasuredHeight() > dp(8)) {
+            rect.set(dp(8), dp(2), getMeasuredWidth() - dp(8), getMeasuredHeight() - dp(2));
+            vibeGramRowGlass.setStyle(Paint.Style.FILL);
+            vibeGramRowGlass.setColor(0x332D3640);
+            canvas.drawRoundRect(rect, dp(18), dp(18), vibeGramRowGlass);
+            vibeGramRowGlass.setStyle(Paint.Style.STROKE);
+            vibeGramRowGlass.setStrokeWidth(Math.max(1f, dp(1)));
+            vibeGramRowGlass.setColor(0x28DCE3EA);
+            canvas.drawRoundRect(rect, dp(18), dp(18), vibeGramRowGlass);
+        }
         float cornersRadius = dp(8) * cornerProgress;
         if (isSelected) {
             rect.set(0, 0, getMeasuredWidth(), AndroidUtilities.lerp(getMeasuredHeight(), getCollapsedHeight(), rightFragmentOpenedProgress));
@@ -4911,7 +4928,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
             canvas.restore();
         }
 
-        if (useSeparator) {
+        if (useSeparator && !useVibeGramRowGlass()) {
             int left;
             if (fullSeparator || currentDialogFolderId != 0 && archiveHidden && !fullSeparator2 || fullSeparator2 && !archiveHidden) {
                 left = 0;

@@ -8758,6 +8758,11 @@ public class Theme {
         return getColor(key);
     }
 
+    /** App-wide Dark Glass for built-in dark themes; leave imported and per-chat themes intact. */
+    public static boolean isVibeGramDarkGlass() {
+        return currentTheme != null && currentTheme.pathToFile == null && currentTheme.assetName != null && currentTheme.isDark();
+    }
+
     public static int getCurrentColor(int key) {
         return currentColors.get(key);
     }
@@ -8799,6 +8804,10 @@ public class Theme {
         // Only the active built-in theme receives the VibeGram palette. Per-chat resources,
         // imported themes, service text over media, and animation colors retain native handling.
         if (currentColors == Theme.currentColors && currentTheme != null && currentTheme.pathToFile == null && currentTheme.assetName != null) {
+            if (isVibeGramDarkGlass() && (key == key_chat_outBubbleGradient1 || key == key_chat_outBubbleGradient2 || key == key_chat_outBubbleGradient3 || key == key_chat_outBubbleGradientAnimated)) {
+                if (isDefault != null) isDefault[0] = false;
+                return 0;
+            }
             final int brandedColor = VibeGramPalette.get(key, currentTheme.isDark());
             if (brandedColor != 0) {
                 if (isDefault != null) isDefault[0] = false;

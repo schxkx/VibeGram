@@ -8,7 +8,7 @@ final class VibeGramPalette {
     private static final SparseIntArray LIGHT = new SparseIntArray(173);
 
     static {
-        add(0xFF1D2831, 0xFFFFFFFF,
+        add(0xFF15191D, 0xFFFFFFFF,
                 Theme.key_windowBackgroundWhite,
                 Theme.key_actionBarDefault,
                 Theme.key_actionBarDefaultArchived,
@@ -17,17 +17,16 @@ final class VibeGramPalette {
                 Theme.key_actionBarDefaultSubmenuBackground,
                 Theme.key_chat_messagePanelBackground,
                 Theme.key_profile_actionBackground,
-                Theme.key_chat_inBubble,
                 Theme.key_chats_menuBackground,
                 Theme.key_inappPlayerBackground);
-        add(0xFF141D25, 0xFFF0F5F5,
+        add(0xFF090B0E, 0xFFF0F5F5,
                 Theme.key_windowBackgroundGray,
                 Theme.key_dialogBackgroundGray,
                 Theme.key_dialogSearchBackground,
                 Theme.key_chat_emojiPanelBackground,
                 Theme.key_actionBarDefaultSubmenuSeparator,
                 Theme.key_dialogGiftsBackground);
-        add(0xFFF1F6F7, 0xFF17282D,
+        add(0xFFF5F6F8, 0xFF17282D,
                 Theme.key_windowBackgroundWhiteBlackText,
                 Theme.key_actionBarDefaultTitle,
                 Theme.key_actionBarDefaultArchivedTitle,
@@ -43,7 +42,7 @@ final class VibeGramPalette {
                 Theme.key_chats_name,
                 Theme.key_chats_nameArchived,
                 Theme.key_chats_menuItemText);
-        add(0xFFA2B5BE, 0xFF586B71,
+        add(0xFFABB1B9, 0xFF586B71,
                 Theme.key_windowBackgroundWhiteGrayText,
                 Theme.key_windowBackgroundWhiteGrayText2,
                 Theme.key_windowBackgroundWhiteGrayText3,
@@ -68,7 +67,7 @@ final class VibeGramPalette {
                 Theme.key_chats_date,
                 Theme.key_profile_tabText,
                 Theme.key_profile_status);
-        add(0xFF63D6CC, 0xFF087F79,
+        add(0xFFE7EBF0, 0xFF087F79,
                 Theme.key_windowBackgroundWhiteGrayIcon,
                 Theme.key_windowBackgroundWhiteBlueIcon,
                 Theme.key_windowBackgroundWhiteBlueText,
@@ -119,7 +118,7 @@ final class VibeGramPalette {
                 Theme.key_fastScrollActive,
                 Theme.key_glass_tabSelected,
                 Theme.key_glass_tabSelectedText);
-        add(0xFF087F79, 0xFF087F79,
+        add(0xFF505A66, 0xFF087F79,
                 Theme.key_windowBackgroundWhiteBlueButton,
                 Theme.key_windowBackgroundChecked,
                 Theme.key_dialogFloatingButton,
@@ -140,34 +139,35 @@ final class VibeGramPalette {
                 Theme.key_contacts_inviteBackground,
                 Theme.key_switchTrackChecked,
                 Theme.key_switchTrackBlueChecked);
-        add(0xFF06665F, 0xFF06665F,
+        add(0xFF3B444E, 0xFF06665F,
                 Theme.key_chats_actionPressedBackground,
                 Theme.key_featuredStickers_addButtonPressed);
-        add(0xFF12A49A, 0xFF0A8E85,
+        add(0xFF687581, 0xFF0A8E85,
                 Theme.key_featuredStickers_addButton2);
-        add(0xFF30414B, 0xFFDCE7E7,
+        add(0xFF30363D, 0xFFDCE7E7,
                 Theme.key_divider,
                 Theme.key_dialogGrayLine,
                 Theme.key_dialogInputField,
                 Theme.key_windowBackgroundWhiteInputField);
-        add(0xFF536970, 0xFF93A6A8,
+        add(0xFF59616C, 0xFF93A6A8,
                 Theme.key_switchTrack,
                 Theme.key_switchTrackBlue,
                 Theme.key_windowBackgroundUnchecked);
-        add(0xFF254D4F, 0xFFD7F0EB,
+        add(0xE01D232A, 0xFFFFFFFF, Theme.key_chat_inBubble);
+        add(0xE6313942, 0xFFD7F0EB,
                 Theme.key_chat_outBubble);
-        add(0xFF315D60, 0xFFC5E6DF,
+        add(0xFF454E58, 0xFFC5E6DF,
                 Theme.key_chat_outBubbleSelected);
-        add(0xFF2D414A, 0xFFE3EEEF,
+        add(0xFF30373F, 0xFFE3EEEF,
                 Theme.key_chat_inBubbleSelected);
-        add(0x1C63D6CC, 0x16087F79,
+        add(0x22FFFFFF, 0x16087F79,
                 Theme.key_listSelector,
                 Theme.key_actionBarDefaultSelector,
                 Theme.key_actionBarDefaultArchivedSelector,
                 Theme.key_actionBarTabSelector,
                 Theme.key_profile_actionPressedBackground,
                 Theme.key_profile_tabSelector);
-        add(0x4463D6CC, 0x33087F79,
+        add(0x44A6B2BF, 0x33087F79,
                 Theme.key_windowBackgroundWhiteLinkSelection,
                 Theme.key_dialogLinkSelection);
         add(0xFFFFFFFF, 0xFFFFFFFF,
@@ -183,7 +183,7 @@ final class VibeGramPalette {
                 Theme.key_contacts_inviteText,
                 Theme.key_switchTrackBlueThumb,
                 Theme.key_switchTrackBlueThumbChecked);
-        add(0xFFB3D3D0, 0xFF456C69,
+        add(0xFFC6CCD4, 0xFF456C69,
                 Theme.key_chat_outTimeText,
                 Theme.key_chat_outViews,
                 Theme.key_chat_outViewsSelected,
@@ -191,7 +191,13 @@ final class VibeGramPalette {
                 Theme.key_chat_outMenuSelected,
                 Theme.key_chat_outReplyMediaMessageText,
                 Theme.key_chat_outReplyMediaMessageSelectedText);
-        add(0xFFB2C4CC, 0xFF61767D,
+        add(0xFFEEF1F5, 0xFF17282D, Theme.key_glass_defaultIcon, Theme.key_glass_defaultText);
+        add(0xFFADB4BD, 0xFF586B71, Theme.key_glass_tabUnselected);
+        add(0xFF20252B, 0xFFFFFFFF, Theme.key_glass_targetMainTabs, Theme.key_glass_targetMainTopPanel);
+        // Selected tab surface and foreground must remain distinct.
+        DARK.put(Theme.key_glass_tabSelected, 0xFF39424C);
+        DARK.put(Theme.key_glass_tabSelectedText, 0xFFFFFFFF);
+        add(0xFFBEC5CE, 0xFF61767D,
                 Theme.key_chat_inTimeText,
                 Theme.key_chat_inViews,
                 Theme.key_chat_inViewsSelected,
