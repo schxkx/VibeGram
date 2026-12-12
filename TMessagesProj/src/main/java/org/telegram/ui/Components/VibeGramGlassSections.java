@@ -20,13 +20,13 @@ public final class VibeGramGlassSections {
         path.reset();
         path.addRoundRect(rect, radii, Path.Direction.CW);
         paint.setStyle(Paint.Style.FILL);
-        paint.setColor(dark ? 0xFFB9C1CB : 0xFFFFFFFF);
-        paint.setAlpha(Math.round((dark ? 27 : 220) * opacity));
+        paint.setColor(dark ? 0xFF777F89 : 0xFFFFFFFF);
+        paint.setAlpha(Math.round((dark ? 49 : 220) * opacity));
         canvas.drawPath(path, paint);
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeWidth(Math.max(1f, org.telegram.messenger.AndroidUtilities.dpf2(0.65f)));
         paint.setColor(dark ? 0xFFE6E9EE : 0xFF8495AA);
-        paint.setAlpha(Math.round((dark ? 42 : 65) * opacity));
+        paint.setAlpha(Math.round((dark ? 25 : 65) * opacity));
         canvas.drawPath(path, paint);
         paint.setStyle(Paint.Style.FILL);
     }

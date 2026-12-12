@@ -71,9 +71,8 @@ public final class VibeGramWaves extends ColorDrawable {
         color(dark ? 0xFF080A0D : 0xFFF1F4F8, 1f);
         canvas.drawRect(0, 0, width, height, paint);
         if (dark) {
-            wave(canvas, width, height, .28f, .15f, phase, 0xFF242D37, .82f);
-            wave(canvas, width, height, .58f, .13f, phase + 1.8f, 0xFF313B46, .74f);
-            wave(canvas, width, height, .85f, .10f, phase + 3.2f, 0xFF242B33, .85f);
+            silk(canvas, width, height, .26f, phase, .70f);
+            silk(canvas, width, height, .78f, phase + 2.4f, .85f);
         } else {
             wave(canvas, width, height, .35f, .10f, phase, 0xFFCAD6E5, .62f);
             wave(canvas, width, height, .64f, .10f, phase + 1.8f, 0xFFB7C9DE, .40f);
@@ -81,6 +80,23 @@ public final class VibeGramWaves extends ColorDrawable {
         }
         canvas.restoreToCount(save);
         if (animate) target.postInvalidateDelayed(33L);
+    }
+
+    // Diagonal graphite ribbons with soft gradients instead of stacked solid waves.
+    private void silk(Canvas canvas, float w, float h, float y, float phase, float alpha) {
+        float offset = (float) Math.sin(phase) * h * .035f;
+        float center = h * y + offset;
+        path.reset();
+        path.moveTo(-w * .15f, center + h * .23f);
+        path.cubicTo(w * .25f, center + h * .22f, w * .55f, center - h * .24f, w * 1.15f, center - h * .28f);
+        path.cubicTo(w * .62f, center - h * .15f, w * .25f, center + h * .36f, -w * .15f, center + h * .42f);
+        path.close();
+        paint.setShader(new LinearGradient(w * .2f, center - h * .24f, w * .65f, center + h * .34f,
+                new int[] {0x00080A0D, 0xFF222A33, 0xFF414B56, 0xFF11161C, 0x00080A0D},
+                new float[] {0f, .30f, .48f, .66f, 1f}, Shader.TileMode.CLAMP));
+        paint.setAlpha(Math.round(alpha * 255f));
+        canvas.drawPath(path, paint);
+        paint.setShader(null);
     }
 
     private void color(int c, float alpha) {

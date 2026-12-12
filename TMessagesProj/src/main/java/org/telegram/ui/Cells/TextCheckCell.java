@@ -180,6 +180,23 @@ public class TextCheckCell extends FrameLayout {
         setWillNotDraw(!divider);
     }
 
+    /** Settings labels may wrap instead of losing important words to ellipsis. */
+    public void setVibeGramMultilineLabel() {
+        isMultiline = true;
+        textView.setSingleLine(false);
+        textView.setMaxLines(Integer.MAX_VALUE);
+        textView.setEllipsize(null);
+        LayoutParams params = (LayoutParams) textView.getLayoutParams();
+        params.height = LayoutParams.WRAP_CONTENT;
+        params.gravity = (LocaleController.isRTL ? Gravity.RIGHT : Gravity.LEFT) | Gravity.CENTER_VERTICAL;
+        params.topMargin = AndroidUtilities.dp(10);
+        params.bottomMargin = AndroidUtilities.dp(10);
+        textView.setLayoutParams(params);
+        setMinimumHeight(AndroidUtilities.dp(height));
+        checkBox.setColors(Theme.key_switchTrack, Theme.key_switchTrackChecked, Theme.key_windowBackgroundWhiteGrayText, Theme.key_windowBackgroundWhiteBlackText);
+        requestLayout();
+    }
+
     public void updateRTL() {
         if (isRTL == LocaleController.isRTL) {
             return;

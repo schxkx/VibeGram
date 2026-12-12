@@ -77,6 +77,14 @@ public abstract class UniversalFragment extends BaseFragment {
                 savedScrollPosition = -1;
             }
         };
+        if (getClass().getName().startsWith("org.telegram.ui.VibeGram")) {
+            listView.adapter.setApplyBackground(false);
+            listView.adapter.setVibeGramGlassRows(true);
+            listView.setSections(child -> !(child instanceof org.telegram.ui.Cells.HeaderCell || child instanceof org.telegram.ui.Cells.TextInfoPrivacyCell || child instanceof org.telegram.ui.Cells.ShadowSectionCell || child instanceof org.telegram.ui.Cells.GraySectionCell), AndroidUtilities.dp(12), AndroidUtilities.dp(18), false);
+            listView.setSectionsDrawBackground(false);
+            VibeGramGlassSections sections = new VibeGramGlassSections();
+            listView.setSectionsBackgroundDrawer(sections::draw);
+        }
         listView.setBackgroundColor(android.graphics.Color.TRANSPARENT);
         contentView.addView(listView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));
 

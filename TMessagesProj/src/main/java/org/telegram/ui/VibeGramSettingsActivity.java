@@ -51,11 +51,17 @@ public final class VibeGramSettingsActivity extends UniversalFragment {
         setHasOwnBackground(true);
         View view = super.createView(context);
         org.telegram.ui.Components.VibeGramWaves.install(view);
-        GLASS_LISTS.add(listView);
-        listView.setSections(child -> child instanceof MenuRow, dp(12), dp(18), false);
-        listView.setSectionsDrawBackground(false);
-        listView.setSectionsBackgroundDrawer(glassSections::draw);
+        registerGlassMenu(listView);
         return view;
+    }
+
+    public static void registerGlassMenu(org.telegram.ui.Components.UniversalRecyclerView list) {
+        GLASS_LISTS.add(list);
+        list.adapter.setApplyBackground(false);
+        list.setSections(child -> child instanceof MenuRow, dp(12), dp(18), false);
+        list.setSectionsDrawBackground(false);
+        org.telegram.ui.Components.VibeGramGlassSections glass = new org.telegram.ui.Components.VibeGramGlassSections();
+        list.setSectionsBackgroundDrawer(glass::draw);
     }
 
     @Override
@@ -67,19 +73,19 @@ public final class VibeGramSettingsActivity extends UniversalFragment {
     protected void fillItems(ArrayList<UItem> items, UniversalAdapter adapter) {
         items.add(UItem.asHeader("Erscheinungsbild & Medien"));
         items.add(MenuRow.Factory.of(APPEARANCE_EXTRAS, R.drawable.msg_gallery, "Design & Chatliste"));
-        items.add(MenuRow.Factory.of(ALKU_STYLE, R.drawable.msg_gallery, "AlkuGram Design"));
-        items.add(MenuRow.Factory.of(ALKU_MEDIA, R.drawable.msg_customize, "AlkuGram Media & Glass"));
-        items.add(MenuRow.Factory.of(SPECIALS, R.drawable.msg_gallery, "VibeGram Specials"));
-        items.add(MenuRow.Factory.of(TEXT_AUDIO, R.drawable.msg_calls_regular, "Text zu Audio"));
+        items.add(MenuRow.Factory.of(ALKU_STYLE, R.drawable.msg_customize, "AlkuGram Design"));
+        items.add(MenuRow.Factory.of(ALKU_MEDIA, R.drawable.msg_calls_regular, "AlkuGram Media & Glass"));
+        items.add(MenuRow.Factory.of(SPECIALS, R.drawable.msg_premium_liststar, "VibeGram Specials"));
+        items.add(MenuRow.Factory.of(TEXT_AUDIO, R.drawable.msg_edit, "Text zu Audio"));
         items.add(UItem.asHeader("Chats & Datenschutz"));
-        items.add(MenuRow.Factory.of(CHAT_EXTRAS, R.drawable.msg_edit, "Chat & Nachrichten"));
+        items.add(MenuRow.Factory.of(CHAT_EXTRAS, R.drawable.msg2_ask_question, "Chat & Nachrichten"));
         items.add(MenuRow.Factory.of(GHOST, R.drawable.msg_permissions, "Ghost Mode"));
-        items.add(MenuRow.Factory.of(ALKU_HIDDEN, R.drawable.msg_permissions, "Versteckte Chats (experimentell)"));
+        items.add(MenuRow.Factory.of(ALKU_HIDDEN, R.drawable.msg2_policy, "Versteckte Chats (experimentell)"));
         items.add(UItem.asHeader("Erweiterungen"));
-        items.add(MenuRow.Factory.of(PLUGINS, R.drawable.msg_permissions, "Plugins"));
+        items.add(MenuRow.Factory.of(PLUGINS, R.drawable.msg2_devices, "Plugins"));
         items.add(MenuRow.Factory.of(LARP_TOOLS, R.drawable.msg2_folder, "VibeGram Tools"));
-        items.add(MenuRow.Factory.of(ADVANCED, R.drawable.msg_permissions, "Advanced Features"));
-        items.add(MenuRow.Factory.of(UZBEK_EXTRAS, R.drawable.msg_customize, "UzbekGram Extras"));
+        items.add(MenuRow.Factory.of(ADVANCED, R.drawable.msg_stats, "Advanced Features"));
+        items.add(MenuRow.Factory.of(UZBEK_EXTRAS, R.drawable.msg2_language, "UzbekGram Extras"));
         items.add(MenuRow.Factory.of(DIAGNOSTICS, R.drawable.msg_search, "Developer & Diagnose"));
         if (!org.telegram.messenger.VibeGramAdvanced.webShortcut().isEmpty()) {
             items.add(MenuRow.Factory.of(WEB_SHORTCUT, R.drawable.msg_search, "Mein Web-Schnellzugriff", "Gespeicherte HTTPS-Seite öffnen"));
@@ -574,7 +580,7 @@ public final class VibeGramSettingsActivity extends UniversalFragment {
             titleView.setText(item.text);
             subtitleView.setText(item.subtext);
             subtitleView.setVisibility(TextUtils.isEmpty(item.subtext) ? GONE : VISIBLE);
-            setMinimumHeight(dp(mainMenu ? (TextUtils.isEmpty(item.subtext) ? 66 : 78) : (TextUtils.isEmpty(item.subtext) ? 52 : 64)));
+            setMinimumHeight(dp(TextUtils.isEmpty(item.subtext) ? 50 : 64));
             valueView.setText(item.textValue);
             valueView.setVisibility(TextUtils.isEmpty(item.textValue) ? GONE : VISIBLE);
             StringBuilder description = new StringBuilder(item.text == null ? "" : item.text);

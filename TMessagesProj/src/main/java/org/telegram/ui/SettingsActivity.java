@@ -323,8 +323,7 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
         listView = new UniversalRecyclerView(this, this::fillItems, this::onClick, this::onLongClick);
         listView.setCaptureSectionsDecoratorAllowed(true);
         listView.adapter.setApplyBackground(false);
-        listView.setSections();
-        listView.setSectionsDrawBackground(false);
+        VibeGramSettingsActivity.registerGlassMenu(listView);
         BaseFragmentSimpleGlass.setListViewParams(listView, 0, 0, dp(12), additionNavigationBarHeight);
         listView.setClipToPadding(false);
         listView.addOnScrollListener(new RecyclerView.OnScrollListener() {
@@ -358,7 +357,9 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
 
         topView = new FrameLayout(context);
         android.graphics.drawable.GradientDrawable profileCard = new android.graphics.drawable.GradientDrawable();
-        profileCard.setColor(Theme.isCurrentThemeDark() ? 0xFF35272F : 0xFFFCE9E1);
+        profileCard.setColors(Theme.isCurrentThemeDark() ? new int[] {0x503B444D, 0x28171B20} : new int[] {0xEEFFFFFF, 0xCDE6E9EE});
+        profileCard.setOrientation(GradientDrawable.Orientation.TL_BR);
+        profileCard.setStroke(Math.max(1, dp(1)), Theme.isCurrentThemeDark() ? 0x26E6E9EE : 0x308495AA);
         profileCard.setCornerRadius(dp(24));
         topView.setBackground(new android.graphics.drawable.InsetDrawable(profileCard, dp(12), dp(4), dp(12), dp(6)));
 
@@ -533,12 +534,13 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
         avatarView.setForUserOrChat(user, avatarDrawable);
         titleView.setText(UserObject.getUserName(user));
         final StringBuilder sb = new StringBuilder();
-        if (user != null) {
+        if (user != null && !TextUtils.isEmpty(user.phone)) {
             sb.append(PhoneFormat.getInstance().format("+" + user.phone));
         }
-        final String username = UserObject.getPublicUsername(user);
-        if (username != null) {
-            sb.append(" • @").append(username);
+        final String username = user == null ? null : UserObject.getPublicUsername(user);
+        if (!TextUtils.isEmpty(username)) {
+            if (sb.length() > 0) sb.append(" • ");
+            sb.append('@').append(username);
         }
         subtitleView.setText(sb);
 
