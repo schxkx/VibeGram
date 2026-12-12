@@ -3298,7 +3298,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
 
         private boolean numberFilled;
         public void fillNumber() {
-            if (numberFilled || activityMode != MODE_LOGIN) {
+            if (numberFilled || activityMode != MODE_LOGIN || needRequestPermissions) {
                 return;
             }
             try {
@@ -3347,8 +3347,9 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                     }
                     numberFilled = true;
                     if (!newAccount && allowCall && allowReadPhoneNumbers) {
-                        codeField.setAlpha(0);
-                        phoneField.setAlpha(0);
+                        // Keep manual entry visible even when the SIM lookup throws or returns no number.
+                        codeField.setAlpha(1f);
+                        phoneField.setAlpha(1f);
 
                         String number = PhoneFormat.stripExceptNumbers(tm.getLine1Number());
                         String textToSet = null;
@@ -3419,7 +3420,10 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
         @Override
         public void onShow() {
             super.onShow();
-            fillNumber();
+            // Run after the login hierarchy is attached, rather than opening a modal during construction.
+            if (fragmentView != null) fragmentView.post(() -> {
+                if (currentViewNum == VIEW_PHONE_INPUT && getParentActivity() != null && !isFinished) fillNumber();
+            });
             if (syncContactsBox != null) {
                 syncContactsBox.setChecked(syncContacts, false);
             }
