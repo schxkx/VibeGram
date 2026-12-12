@@ -303,25 +303,17 @@ public class ProfileActionsView extends View {
                 action.rect.width() / 2.0f * (1.0f - action.getScale()),
                 action.rect.height() / 2.0f * (1.0f - action.getScale())
             );
-            if (glassFactory != null) {
-                drawGlass(canvas, AndroidUtilities.rectTmp, r, action.getAlpha() * alphaFraction1);
-                continue;
-            }
-            int wasAlpha = paint.getAlpha();
-            int newAlpha = (int) (action.getAlpha() * alphaFraction1 * wasAlpha);
-            paint.setAlpha((int) (newAlpha * (radialGradient != null ? 0.1f : 1f)));
-            paint.setShadowLayer(0, 0, 0, 0);
-
+            int savedColor = paint.getColor();
+            Paint.Style savedStyle = paint.getStyle();
+            float savedWidth = paint.getStrokeWidth();
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setStrokeWidth(dpf2(1f));
+            paint.setColor(Theme.isCurrentThemeDark() ? 0x8065C8C4 : 0x80507578);
+            paint.setAlpha((int)(paint.getAlpha() * action.getAlpha() * alphaFraction1));
             canvas.drawRoundRect(AndroidUtilities.rectTmp, r, r, paint);
-            if (radialGradient != null) {
-                int wasAlpha2 = shaderPaint.getAlpha();
-                shaderPaint.setAlpha((int) (action.getAlpha() * alphaFraction1 * wasAlpha2));
-                matrix.setTranslate(AndroidUtilities.rectTmp.left, AndroidUtilities.rectTmp.top);
-                radialGradient.setLocalMatrix(matrix);
-                canvas.drawRoundRect(AndroidUtilities.rectTmp, r, r, shaderPaint);
-                shaderPaint.setAlpha(wasAlpha2);
-            }
-            paint.setAlpha(wasAlpha);
+            paint.setColor(savedColor);
+            paint.setStyle(savedStyle);
+            paint.setStrokeWidth(savedWidth);
         }
         hideUnusedGlass();
 
