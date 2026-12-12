@@ -597,6 +597,8 @@ public final class VibeGramSettingsActivity extends UniversalFragment {
         @Override protected void onDraw(Canvas canvas) {
             {
                 cardPaint.setStyle(Paint.Style.FILL);
+                cardPaint.setColor((Theme.getColor(Theme.key_windowBackgroundWhite, resourcesProvider) & 0x00FFFFFF) | 0x33000000);
+                canvas.drawRoundRect(dp(10), dp(4), getWidth() - dp(10), getHeight() - dp(4), dp(19), dp(19), cardPaint);
                 cardPaint.setStyle(Paint.Style.STROKE);
                 cardPaint.setStrokeWidth(dp(1));
                 cardPaint.setColor(Theme.isCurrentThemeDark() ? 0x8065C8C4 : 0x80507578);
