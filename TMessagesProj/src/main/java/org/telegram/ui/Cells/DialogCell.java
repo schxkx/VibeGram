@@ -2142,6 +2142,19 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
                 }
             }
 
+            if (customDialog == null && currentDialogFolderId == 0 && currentDialogCommunityId == 0 && org.telegram.messenger.VibeGramChatPrivacy.protectedChat(currentAccount, currentDialogId)) {
+                messageString = "🔒 Lokaler Chatschutz";
+                if (isForumCell()) buttonString = messageString;
+                messageNameString = null;
+                typingString = "";
+                printingString = null;
+                currentMessagePaint = Theme.dialogs_messagePaint[paintIndex];
+                checkMessage = true;
+                thumbsCount = 0;
+                hasVideoThumb = false;
+                drawForwardIcon = false;
+                drawGiftIcon = false;
+            }
             if (!TextUtils.isEmpty(customMessage)) {
                 timeString = "";
             } else if (draftMessage != null) {
@@ -6348,6 +6361,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
                 }
             }
             int sizeHash = getMeasuredWidth() + (getMeasuredHeight() << 16);
+            if (org.telegram.messenger.VibeGramChatPrivacy.protectedChat(currentAccount,currentDialogId)) sizeHash ^= 0x40000000;
             int topicCount = 0;
             if (isForumCell()) {
                 ArrayList<TLRPC.TL_forumTopic> topics = MessagesController.getInstance(currentAccount).getTopicsController().getTopics(-currentDialogId);

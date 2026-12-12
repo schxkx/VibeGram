@@ -36,7 +36,7 @@ public final class VibeGramSettingsActivity extends UniversalFragment {
     private static final int SPECIALS = 8;
     private static final int GHOST = 9;
     private static final int CHAT_EXTRAS = 10, APPEARANCE_EXTRAS = 11, DIAGNOSTICS = 12;
-    private static final int UZBEK_EXTRAS = 13, WEB_SHORTCUT = 14, ALKU_MEDIA = 15, ALKU_STYLE = 16;
+    private static final int UZBEK_EXTRAS = 13, WEB_SHORTCUT = 14, ALKU_MEDIA = 15, ALKU_STYLE = 16, ALKU_HIDDEN = 17;
     private LocalSpeech activeSpeech;
 
     @Override
@@ -74,6 +74,7 @@ public final class VibeGramSettingsActivity extends UniversalFragment {
         items.add(MenuRow.Factory.of(UZBEK_EXTRAS, R.drawable.msg_customize, "UzbekGram Extras", "Sortierung, Kamera, Emojis, Web und Energiesparen"));
         items.add(MenuRow.Factory.of(ALKU_MEDIA, R.drawable.msg_customize, "AlkuGram Media & Glass", "Audio, Sprache, Profil und Kamera"));
         items.add(MenuRow.Factory.of(ALKU_STYLE, R.drawable.msg_gallery, "AlkuGram Design", "Schrift, Schneefall und Navigation"));
+        items.add(MenuRow.Factory.of(ALKU_HIDDEN, R.drawable.msg_permissions, "Versteckte Chats (experimentell)", "Lokale Chatliste mit Gerätesperre"));
         if (!org.telegram.messenger.VibeGramAdvanced.webShortcut().isEmpty()) {
             items.add(MenuRow.Factory.of(WEB_SHORTCUT, R.drawable.msg_search, "Mein Web-Schnellzugriff", "Gespeicherte HTTPS-Seite öffnen"));
         }
@@ -90,6 +91,7 @@ public final class VibeGramSettingsActivity extends UniversalFragment {
             VibeGramUzbekExtrasActivity.openShortcut(getParentActivity());
             return;
         }
+        if (item.id == ALKU_HIDDEN) { VibeGramHiddenChatsActivity.open(this); return; }
         final BaseFragment destination;
         switch (item.id) {
             case ALKU_STYLE:

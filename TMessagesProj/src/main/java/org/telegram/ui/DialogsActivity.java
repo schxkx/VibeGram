@@ -11176,6 +11176,11 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
 
     @NonNull
     public ArrayList<TLRPC.Dialog> getDialogsArray(int currentAccount, int dialogsType, int folderId, boolean frozen) {
+        ArrayList<TLRPC.Dialog> source = getVibeGramUnfilteredDialogsArray(currentAccount, dialogsType, folderId, frozen);
+        return org.telegram.messenger.VibeGramChatPrivacy.filter(currentAccount, source);
+    }
+
+    private ArrayList<TLRPC.Dialog> getVibeGramUnfilteredDialogsArray(int currentAccount, int dialogsType, int folderId, boolean frozen) {
         if (frozen && frozenDialogsList != null) {
             return frozenDialogsList;
         }

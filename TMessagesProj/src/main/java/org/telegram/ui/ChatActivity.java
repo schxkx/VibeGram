@@ -3614,6 +3614,8 @@ public class ChatActivity extends BaseFragment implements
 
     @Override
     public void onFragmentDestroy() {
+        org.telegram.messenger.VibeGramChatPrivacy.lock(currentAccount, dialog_id);
+        vibeGramPrivacyAccessibility.clear();
         closeVibegramChatGift();
         AndroidUtilities.cancelRunOnUIThread(addToChatsOfferEnd); // [NEWS-ADD-CHATS]
         if (channelMembershipMenu != null) channelMembershipMenu.dismissImmediately();
@@ -4014,6 +4016,10 @@ public class ChatActivity extends BaseFragment implements
         actionBar.setActionBarMenuOnItemClick(new ActionBar.ActionBarMenuOnItemClick() {
             @Override
             public void onItemClick(final int id) {
+                if (id == 27108) {
+                    org.telegram.ui.VibeGramHiddenChatsActivity.showRules(ChatActivity.this, dialog_id, () -> updateVibeGramPrivacyCover());
+                    return;
+                }
                 if (id == 27107) {
                     boolean enabled = !org.telegram.messenger.VibeGramGhost.get(currentAccount, "enabled");
                     org.telegram.messenger.VibeGramGhost.set(currentAccount, "enabled", enabled);
@@ -4606,6 +4612,7 @@ public class ChatActivity extends BaseFragment implements
             headerItem.setContentDescription(LocaleController.getString(R.string.AccDescrMoreOptions));
 
             if (chatMode == MODE_DEFAULT && !inPreviewMode && currentEncryptedChat == null) {
+                headerItem.lazilyAddSubItem(27108, R.drawable.msg_permissions, "Lokaler Chatschutz (experimentell)");
                 if (org.telegram.messenger.VibeGramGhost.get(currentAccount, "button")) headerItem.lazilyAddSubItem(27107, R.drawable.msg_permissions, "Ghost Mode umschalten");
                 if (VibeGramSpecialsActivity.enabled(getUserConfig().getClientUserId(), "analytics")) headerItem.lazilyAddSubItem(27106, R.drawable.msg_search, "Chat Analytics");
                 if (org.telegram.messenger.VibeGramAdvanced.enabled("notes")) headerItem.lazilyAddSubItem(27101, R.drawable.msg_edit, "Chatnotiz");
@@ -9419,6 +9426,7 @@ public class ChatActivity extends BaseFragment implements
         onBottomItemsVisibilityChanged();
         ViewCompat.setOnApplyWindowInsetsListener(fragmentView, this::onApplyWindowInsets);
         Timer.finish(t);
+        updateVibeGramPrivacyCover();
 
         if (restoreVoiceRecording) {
             restoreVoiceRecording = false;
@@ -9432,6 +9440,72 @@ public class ChatActivity extends BaseFragment implements
         }
 
         return fragmentView;
+    }
+
+    private FrameLayout vibeGramPrivacyCover;
+    private final java.util.IdentityHashMap<View,Integer> vibeGramPrivacyAccessibility = new java.util.IdentityHashMap<>();
+    private boolean vibeGramAuthPending;
+    private void updateVibeGramPrivacyCover() {
+        if (contentView == null || dialog_id == 0) return;
+        boolean locked = org.telegram.messenger.VibeGramChatPrivacy.needsUnlock(currentAccount, dialog_id);
+        if (!locked) {
+            if (vibeGramPrivacyCover != null) {
+                AndroidUtilities.removeFromParent(vibeGramPrivacyCover);
+                vibeGramPrivacyCover = null;
+                for (java.util.Map.Entry<View,Integer> entry : vibeGramPrivacyAccessibility.entrySet()) entry.getKey().setImportantForAccessibility(entry.getValue());
+                vibeGramPrivacyAccessibility.clear();
+            }
+            return;
+        }
+        if (vibeGramPrivacyCover == null || vibeGramPrivacyCover.getParent() != contentView) {
+            for (java.util.Map.Entry<View,Integer> entry : vibeGramPrivacyAccessibility.entrySet()) entry.getKey().setImportantForAccessibility(entry.getValue());
+            vibeGramPrivacyAccessibility.clear();
+            Context context = contentView.getContext();
+            vibeGramPrivacyCover = new FrameLayout(context);
+            vibeGramPrivacyCover.setBackgroundColor(getThemedColor(Theme.key_windowBackgroundWhite) | 0xff000000);
+            vibeGramPrivacyCover.setClickable(true);
+            vibeGramPrivacyCover.setFocusable(true);
+            vibeGramPrivacyCover.setElevation(dp(128));
+            LinearLayout panel = new LinearLayout(context);
+            panel.setOrientation(LinearLayout.VERTICAL);
+            panel.setGravity(Gravity.CENTER);
+            TextView label = new TextView(context);
+            label.setText("Chat lokal gesperrt");
+            label.setTextColor(getThemedColor(Theme.key_windowBackgroundWhiteBlackText));
+            label.setTextSize(20);
+            panel.addView(label);
+            android.widget.Button unlock = new android.widget.Button(context);
+            unlock.setText("Mit Gerätesperre entsperren");
+            unlock.setOnClickListener(v -> {
+                if (vibeGramAuthPending || inPreviewMode) return;
+                vibeGramAuthPending = true;
+                final long peer = dialog_id;
+                final int account = currentAccount;
+                org.telegram.messenger.VibeGramChatPrivacy.authenticate("Chat entsperren", ok -> {
+                    vibeGramAuthPending = false;
+                    if (ok && !isFinished && account == currentAccount && peer == dialog_id) {
+                        org.telegram.messenger.VibeGramChatPrivacy.unlock(account, peer);
+                        updateVibeGramPrivacyCover();
+                    }
+                });
+            });
+            panel.addView(unlock);
+            android.widget.Button back = new android.widget.Button(context);
+            back.setText("Zurück");
+            back.setOnClickListener(v -> finishFragment());
+            panel.addView(back);
+            vibeGramPrivacyCover.addView(panel, new FrameLayout.LayoutParams(-1,-2,Gravity.CENTER));
+            contentView.addView(vibeGramPrivacyCover, new FrameLayout.LayoutParams(-1,-1));
+        }
+        for (int i=0; i<contentView.getChildCount(); i++) {
+            View child = contentView.getChildAt(i);
+            if (child != vibeGramPrivacyCover && !vibeGramPrivacyAccessibility.containsKey(child)) {
+                vibeGramPrivacyAccessibility.put(child, child.getImportantForAccessibility());
+                child.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
+            }
+        }
+        vibeGramPrivacyCover.bringToFront();
+        vibeGramPrivacyCover.requestFocus();
     }
 
     private void createSearchHashtagViewsIfNeeded() {
@@ -31693,6 +31767,7 @@ public class ChatActivity extends BaseFragment implements
     @Override
     public void onResume() {
         super.onResume();
+        updateVibeGramPrivacyCover();
         checkShowBlur(false);
         activityResumeTime = System.currentTimeMillis();
         if (wasPaused && currentUser != null && currentUser.bot && chatMode == MODE_DEFAULT) {
@@ -31921,6 +31996,8 @@ public class ChatActivity extends BaseFragment implements
 
     @Override
     public void onPause() {
+        org.telegram.messenger.VibeGramChatPrivacy.lock(currentAccount, dialog_id);
+        updateVibeGramPrivacyCover();
         closeVibegramChatGift();
         if (channelMembershipMenu != null) channelMembershipMenu.dismissImmediately();
         org.telegram.messenger.FeedReports.pendingLink.left(); // a link cancelled here sends nothing later
