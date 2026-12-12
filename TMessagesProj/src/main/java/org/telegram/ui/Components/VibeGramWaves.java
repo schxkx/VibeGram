@@ -22,7 +22,7 @@ public final class VibeGramWaves extends ColorDrawable {
     private boolean dark;
 
     public VibeGramWaves(View target) {
-        super(Theme.isCurrentThemeDark() ? 0xFF171922 : 0xFFFBF5F1);
+        super(Theme.isCurrentThemeDark() ? 0xFF182433 : 0xFFF1F4F8);
         this.target = target;
         dark = Theme.isCurrentThemeDark();
         power = (PowerManager) target.getContext().getSystemService(Context.POWER_SERVICE);
@@ -57,7 +57,7 @@ public final class VibeGramWaves extends ColorDrawable {
         if (nowDark != dark) {
             dark = nowDark;
             int opacity = getAlpha();
-            super.setColor(dark ? 0xFF171922 : 0xFFFBF5F1);
+            super.setColor(dark ? 0xFF182433 : 0xFFF1F4F8);
             setAlpha(opacity);
         }
         final float phase = animate ? (SystemClock.uptimeMillis() % 16000L) / 16000f * 6.2831855f : 0f;
@@ -65,11 +65,11 @@ public final class VibeGramWaves extends ColorDrawable {
                 ? canvas.saveLayerAlpha(0, 0, width, height, Math.round(255f * alpha))
                 : canvas.save();
         canvas.clipRect(0, 0, width, height);
-        color(dark ? 0xFF171922 : 0xFFFBF5F1, 1f);
+        color(dark ? 0xFF182433 : 0xFFF1F4F8, 1f);
         canvas.drawRect(0, 0, width, height, paint);
-        wave(canvas, width, height, .73f, .045f, phase, dark ? 0xFF35272F : 0xFFF9E6DF, 1f);
-        wave(canvas, width, height, .86f, .075f, phase + 1.8f, dark ? 0xFF75444A : 0xFFFFAA98, 1f);
-        wave(canvas, width, height, .96f, .036f, phase + 3.2f, dark ? 0xFF272B3E : 0xFF343E58, 1f);
+        wave(canvas, width, height, .35f, .10f, phase, dark ? 0xFF344A62 : 0xFFCAD6E5, .62f);
+        wave(canvas, width, height, .64f, .10f, phase + 1.8f, dark ? 0xFF506A83 : 0xFFB7C9DE, .40f);
+        wave(canvas, width, height, .86f, .065f, phase + 3.2f, dark ? 0xFF25394E : 0xFFDCE6F1, .75f);
         canvas.restoreToCount(save);
         if (animate) target.postInvalidateDelayed(33L);
     }

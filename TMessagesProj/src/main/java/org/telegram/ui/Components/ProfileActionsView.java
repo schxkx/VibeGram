@@ -308,7 +308,7 @@ public class ProfileActionsView extends View {
             float savedWidth = paint.getStrokeWidth();
             paint.setStyle(Paint.Style.STROKE);
             paint.setStrokeWidth(dpf2(1f));
-            paint.setColor(Theme.isCurrentThemeDark() ? 0x8065C8C4 : 0x80507578);
+            paint.setColor(Theme.isCurrentThemeDark() ? 0x38DFE9F6 : 0x408495AA);
             paint.setAlpha((int)(paint.getAlpha() * action.getAlpha() * alphaFraction1));
             canvas.drawRoundRect(AndroidUtilities.rectTmp, r, r, paint);
             paint.setColor(savedColor);
@@ -364,7 +364,7 @@ public class ProfileActionsView extends View {
 
         final boolean isButtonColorLight = isButtonColorLight();
         // over the photo the buttons are the dimmed photo on every Android (see ProfileButtonsGlass): white icons there
-        final float useFilledWhiteIcon = !isButtonColorLight ? 1 : MathUtils.clamp((parentExpanded - 0.75f) / 0.25f, 0, 1);
+        final float useFilledWhiteIcon = (Theme.isCurrentThemeDark() || !isButtonColorLight) ? 1 : MathUtils.clamp((parentExpanded - 0.75f) / 0.25f, 0, 1);
 
         final int textColor = ColorUtils.blendARGB(Color.BLACK, Color.WHITE, useFilledWhiteIcon);
         if (lastColorFilter == null || lastColorFilterColor != textColor) {

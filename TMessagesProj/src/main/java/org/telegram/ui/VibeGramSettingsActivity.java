@@ -38,6 +38,8 @@ public final class VibeGramSettingsActivity extends UniversalFragment {
     private static final int CHAT_EXTRAS = 10, APPEARANCE_EXTRAS = 11, DIAGNOSTICS = 12;
     private static final int UZBEK_EXTRAS = 13, WEB_SHORTCUT = 14, ALKU_MEDIA = 15, ALKU_STYLE = 16, ALKU_HIDDEN = 17;
     private LocalSpeech activeSpeech;
+    private final org.telegram.ui.Components.VibeGramGlassSections glassSections = new org.telegram.ui.Components.VibeGramGlassSections();
+    private static final java.util.Set<View> GLASS_LISTS = java.util.Collections.newSetFromMap(new java.util.WeakHashMap<View, Boolean>());
 
     @Override
     protected boolean useSimpleActionBar() {
@@ -49,8 +51,10 @@ public final class VibeGramSettingsActivity extends UniversalFragment {
         setHasOwnBackground(true);
         View view = super.createView(context);
         org.telegram.ui.Components.VibeGramWaves.install(view);
-        listView.setSections();
+        GLASS_LISTS.add(listView);
+        listView.setSections(child -> child instanceof MenuRow, dp(12), dp(18), false);
         listView.setSectionsDrawBackground(false);
+        listView.setSectionsBackgroundDrawer(glassSections::draw);
         return view;
     }
 
@@ -61,20 +65,22 @@ public final class VibeGramSettingsActivity extends UniversalFragment {
 
     @Override
     protected void fillItems(ArrayList<UItem> items, UniversalAdapter adapter) {
+        items.add(UItem.asHeader("Erscheinungsbild & Medien"));
+        items.add(MenuRow.Factory.of(APPEARANCE_EXTRAS, R.drawable.msg_gallery, "Design & Chatliste"));
+        items.add(MenuRow.Factory.of(ALKU_STYLE, R.drawable.msg_gallery, "AlkuGram Design"));
+        items.add(MenuRow.Factory.of(ALKU_MEDIA, R.drawable.msg_customize, "AlkuGram Media & Glass"));
+        items.add(MenuRow.Factory.of(SPECIALS, R.drawable.msg_gallery, "VibeGram Specials"));
+        items.add(MenuRow.Factory.of(TEXT_AUDIO, R.drawable.msg_calls_regular, "Text zu Audio"));
+        items.add(UItem.asHeader("Chats & Datenschutz"));
+        items.add(MenuRow.Factory.of(CHAT_EXTRAS, R.drawable.msg_edit, "Chat & Nachrichten"));
+        items.add(MenuRow.Factory.of(GHOST, R.drawable.msg_permissions, "Ghost Mode"));
+        items.add(MenuRow.Factory.of(ALKU_HIDDEN, R.drawable.msg_permissions, "Versteckte Chats (experimentell)"));
         items.add(UItem.asHeader("Erweiterungen"));
-        items.add(MenuRow.Factory.of(PLUGINS, R.drawable.msg_permissions, "Plugins", "Lokale Plugins und Berechtigungen"));
-        items.add(MenuRow.Factory.of(LARP_TOOLS, R.drawable.msg2_folder, "VibeGram Tools", "Fake User, Fake Nummer, Add NFT"));
-        items.add(MenuRow.Factory.of(TEXT_AUDIO, R.drawable.msg_calls_regular, "Text zu Audio", "Text vorlesen und als Audiodatei teilen"));
-        items.add(MenuRow.Factory.of(ADVANCED, R.drawable.msg_permissions, "Advanced Features", "Chat, Medien und Übertragungen"));
-        items.add(MenuRow.Factory.of(SPECIALS, R.drawable.msg_gallery, "VibeGram Specials", "Profil, Musik, Medien und Themes"));
-        items.add(MenuRow.Factory.of(GHOST, R.drawable.msg_permissions, "Ghost Mode", "Privatsphäre und Sichtbarkeit"));
-        items.add(MenuRow.Factory.of(CHAT_EXTRAS, R.drawable.msg_edit, "Chat & Nachrichten", "Reaktionen, Uhrzeit und Links"));
-        items.add(MenuRow.Factory.of(APPEARANCE_EXTRAS, R.drawable.msg_gallery, "Design & Chatliste", "Vorschauen, Hinweise und Schaltflächen"));
-        items.add(MenuRow.Factory.of(DIAGNOSTICS, R.drawable.msg_search, "Developer & Diagnose", "Netzwerk, Speicher und App-Informationen"));
-        items.add(MenuRow.Factory.of(UZBEK_EXTRAS, R.drawable.msg_customize, "UzbekGram Extras", "Sortierung, Kamera, Emojis, Web und Energiesparen"));
-        items.add(MenuRow.Factory.of(ALKU_MEDIA, R.drawable.msg_customize, "AlkuGram Media & Glass", "Audio, Sprache, Profil und Kamera"));
-        items.add(MenuRow.Factory.of(ALKU_STYLE, R.drawable.msg_gallery, "AlkuGram Design", "Schrift, Schneefall und Navigation"));
-        items.add(MenuRow.Factory.of(ALKU_HIDDEN, R.drawable.msg_permissions, "Versteckte Chats (experimentell)", "Lokale Chatliste mit Gerätesperre"));
+        items.add(MenuRow.Factory.of(PLUGINS, R.drawable.msg_permissions, "Plugins"));
+        items.add(MenuRow.Factory.of(LARP_TOOLS, R.drawable.msg2_folder, "VibeGram Tools"));
+        items.add(MenuRow.Factory.of(ADVANCED, R.drawable.msg_permissions, "Advanced Features"));
+        items.add(MenuRow.Factory.of(UZBEK_EXTRAS, R.drawable.msg_customize, "UzbekGram Extras"));
+        items.add(MenuRow.Factory.of(DIAGNOSTICS, R.drawable.msg_search, "Developer & Diagnose"));
         if (!org.telegram.messenger.VibeGramAdvanced.webShortcut().isEmpty()) {
             items.add(MenuRow.Factory.of(WEB_SHORTCUT, R.drawable.msg_search, "Mein Web-Schnellzugriff", "Gespeicherte HTTPS-Seite öffnen"));
         }
@@ -509,7 +515,7 @@ public final class VibeGramSettingsActivity extends UniversalFragment {
             setLayoutParams(new androidx.recyclerview.widget.RecyclerView.LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT));
             setGravity(Gravity.CENTER_VERTICAL);
             setLayoutDirection(LocaleController.isRTL ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR);
-            setPaddingRelative(dp(30), dp(16), dp(26), dp(16));
+            setPaddingRelative(dp(18), dp(10), dp(16), dp(10));
             setMinimumHeight(dp(52));
             setWillNotDraw(false);
 
@@ -581,11 +587,11 @@ public final class VibeGramSettingsActivity extends UniversalFragment {
 
         @Override public void updateColors() {
             int accent = Theme.getColor(Theme.key_windowBackgroundWhiteBlueIcon, resourcesProvider);
-            iconView.setColorFilter(accent);
+            iconView.setColorFilter(Theme.isCurrentThemeDark() ? 0xFFF2F5FA : Theme.getColor(Theme.key_windowBackgroundWhiteGrayIcon, resourcesProvider));
             valueView.setTextColor(accent);
             titleView.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlackText, resourcesProvider));
             subtitleView.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteGrayText, resourcesProvider));
-            arrowView.setColorFilter(accent);
+            arrowView.setColorFilter(Theme.isCurrentThemeDark() ? 0xBFFFFFFF : Theme.getColor(Theme.key_windowBackgroundWhiteGrayIcon, resourcesProvider));
             dividerPaint.setColor(Theme.getColor(Theme.key_divider, resourcesProvider));
             invalidate();
         }
@@ -605,13 +611,23 @@ public final class VibeGramSettingsActivity extends UniversalFragment {
         }
 
         @Override protected void onDraw(Canvas canvas) {
+            if (GLASS_LISTS.contains(getParent())) {
+                super.onDraw(canvas);
+                if (divider) {
+                    dividerPaint.setColor(Theme.isCurrentThemeDark() ? 0x24FFFFFF : 0x24000000);
+                    float start = LocaleController.isRTL ? dp(12) : dp(60);
+                    float end = getWidth() - (LocaleController.isRTL ? dp(60) : dp(12));
+                    if (end > start) canvas.drawRect(start, getHeight() - 1, end, getHeight(), dividerPaint);
+                }
+                return;
+            }
             {
                 cardPaint.setStyle(Paint.Style.FILL);
                 cardPaint.setColor((Theme.getColor(Theme.key_windowBackgroundWhite, resourcesProvider) & 0x00FFFFFF) | 0x33000000);
                 canvas.drawRoundRect(dp(10), dp(4), getWidth() - dp(10), getHeight() - dp(4), dp(19), dp(19), cardPaint);
                 cardPaint.setStyle(Paint.Style.STROKE);
                 cardPaint.setStrokeWidth(dp(1));
-                cardPaint.setColor(Theme.isCurrentThemeDark() ? 0x8065C8C4 : 0x80507578);
+                cardPaint.setColor(Theme.isCurrentThemeDark() ? 0x38DFE9F6 : 0x408495AA);
                 canvas.drawRoundRect(dp(10), dp(4), getWidth() - dp(10), getHeight() - dp(4), dp(19), dp(19), cardPaint);
                 cardPaint.setStyle(Paint.Style.FILL);
             }

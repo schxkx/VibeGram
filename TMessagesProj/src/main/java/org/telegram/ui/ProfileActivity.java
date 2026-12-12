@@ -1330,6 +1330,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
 
     private int getContentColor(int key) {
         final int color = Theme.getColor(key, resourcesProvider);
+        if (Theme.isCurrentThemeDark() && (key == Theme.key_windowBackgroundWhiteBlueIcon || key == Theme.key_windowBackgroundWhiteGrayIcon || key == Theme.key_actionBarDefaultIcon)) return Color.WHITE;
         if (contentLight <= 0f) {
             return color;
         }
@@ -1594,11 +1595,13 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         }
     }
 
-    /** A card of a list over the screen's background: white, or the background through the colour matrix. */
+    private final org.telegram.ui.Components.VibeGramGlassSections vibeGramGlassSections = new org.telegram.ui.Components.VibeGramGlassSections();
+
+    /** A card of a list over the screen's background: translucent glass or native peer-color backdrop. */
     private void drawBackdropCard(Canvas canvas, View list, RectF rect, float topRadius, float bottomRadius, float alpha) {
         final float colored = getBackdropProgress();
         if (colored < 1f) {
-            RecyclerListView.drawBackgroundRect(canvas, rect, topRadius, bottomRadius, alpha * (1f - colored), resourcesProvider);
+            vibeGramGlassSections.draw(canvas, rect, topRadius, bottomRadius, alpha * (1f - colored));
         }
         if (colored > 0f && fragmentView != null) {
             // the picture stays where the background is: the list's place in the screen, scrolled pages and swipes too
@@ -1803,6 +1806,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     if (under < 1f) {
                         paint.setAlpha(Math.round(paint.getAlpha() * under));
                     }
+                    if (Theme.isCurrentThemeDark() && !hasColorById) paint.setAlpha(Math.round(paint.getAlpha() * .24f));
                     canvas.drawRect(0, 0, getMeasuredWidth(), y1, paint);
                 }
                 if (progressToGradient > 0) {
@@ -4666,7 +4670,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             }
         };
         listView.setLegacySections(false);
-        listView.setSections();
+        listView.setSections(dp(12), dp(18), false);
         listView.applyPaddingToSections = false;
         // the rows above the list's top go under the header's blur, with their cards
         listView.setSectionsOverscanTop(AndroidUtilities.statusBarHeight + ActionBar.getCurrentActionBarHeight());
@@ -6638,7 +6642,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             buttonsGlass.setSimpleProgress(getHeaderButtonsSimpleFactor());
             buttonsGlass.setColoredProgress(getBackdropProgress());
         }
-        final int iconsColor = ColorUtils.blendARGB(profileIconsColor, getContentColor(Theme.key_windowBackgroundWhiteBlackText), getHeaderSimpleFactor());
+        final int iconsColor = Theme.isCurrentThemeDark() ? Color.WHITE : ColorUtils.blendARGB(profileIconsColor, getContentColor(Theme.key_windowBackgroundWhiteBlackText), getHeaderSimpleFactor());
         if (headerIconsColor != iconsColor) {
             headerIconsColor = iconsColor;
             simpleActionBar.setItemsColor(iconsColor, false);
@@ -13133,7 +13137,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         SpannableStringBuilder label = new SpannableStringBuilder(original);
         int start = label.length();
         // Local display marker; official account badges are unchanged.
-        label.append(" ★ = Demo");
+        label.append(" · Demo");
         label.setSpan(new android.text.style.RelativeSizeSpan(0.78f), start, label.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         label.setSpan(new android.text.style.ForegroundColorSpan(getThemedColor(Theme.key_windowBackgroundWhiteGrayText)), start, label.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         for (int icon : icons) {
@@ -17482,7 +17486,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         try {
             int color1 = getThemedColor(Theme.key_profile_actionBackground);
             int color2 = getThemedColor(Theme.key_profile_actionPressedBackground);
-            int iconColor = getThemedColor(Theme.key_profile_actionIcon);
+            int iconColor = Theme.isCurrentThemeDark() ? Color.WHITE : getThemedColor(Theme.key_profile_actionIcon);
             if (peerColor != null && Theme.hasHue(color1)) {
                 color1 = Theme.adaptHSV(peerColor.getBgColor1(false), +.05f, -.04f);
                 color2 = applyPeerColor2(color2);
