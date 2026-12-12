@@ -341,7 +341,8 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
     private ArrayList<String> permissionsItems = new ArrayList<>();
     private ArrayList<String> permissionsShowItems = new ArrayList<>();
     private boolean checkPermissions = true;
-    private boolean checkShowPermissions = true;
+    // Manual phone entry must not depend on optional SIM auto-fill permissions.
+    private boolean checkShowPermissions = false;
     private boolean newAccount;
     private boolean syncContacts = true;
     private boolean testBackend = false;
@@ -957,7 +958,13 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
         }
         AndroidUtilities.requestAdjustResize(getParentActivity(), classGuid);
         if (fragmentView != null) {
+            fragmentView.setVisibility(View.VISIBLE);
+            fragmentView.setAlpha(1f);
             fragmentView.requestLayout();
+        }
+        if (!isAnimatingIntro && keyboardLinearLayout != null) {
+            keyboardLinearLayout.setVisibility(View.VISIBLE);
+            keyboardLinearLayout.setAlpha(1f);
         }
         try {
             if (currentViewNum >= VIEW_CODE_MESSAGE && currentViewNum <= VIEW_CODE_CALL && views[currentViewNum] instanceof LoginActivitySmsView) {
@@ -1543,7 +1550,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
         if (needFloatingButton) {
             if (page == VIEW_PHONE_INPUT) {
                 checkPermissions = true;
-                checkShowPermissions = true;
+                checkShowPermissions = false;
             }
             currentDoneType = DONE_TYPE_ACTION;
             showDoneButton(false, animated);

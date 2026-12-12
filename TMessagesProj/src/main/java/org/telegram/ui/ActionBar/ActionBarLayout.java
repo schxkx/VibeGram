@@ -2853,7 +2853,9 @@ public class ActionBarLayout extends FrameLayout implements INavigationLayout, F
 
     @Override
     public void bringToFront(int i) {
-        if (fragmentsStack.isEmpty() || !fragmentsStack.isEmpty() && fragmentsStack.size() - 1 == i && fragmentsStack.get(i).fragmentView != null) {
+        if (i < 0 || i >= fragmentsStack.size()) return;
+        final View existing = fragmentsStack.get(i).fragmentView;
+        if (fragmentsStack.size() - 1 == i && existing != null && existing.getParent() == containerView) {
             return;
         }
         for (int a = 0; a < i; a++) {

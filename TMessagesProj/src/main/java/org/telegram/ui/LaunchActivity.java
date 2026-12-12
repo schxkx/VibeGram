@@ -578,7 +578,8 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
             }
 
             try {
-                if (savedInstanceState != null) {
+                // Never restore a logged-in screen over the authentication flow.
+                if (savedInstanceState != null && UserConfig.getInstance(currentAccount).isClientActivated()) {
                     String fragmentName = savedInstanceState.getString("fragment");
                     if (fragmentName != null) {
                         Bundle args = savedInstanceState.getBundle("args");
@@ -606,6 +607,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                                 }
                                 break;
                             case "settings": {
+                                if (args == null) args = new Bundle();
                                 args.putLong("user_id", UserConfig.getInstance(currentAccount).clientUserId);
                                 ProfileActivity settings = new ProfileActivity(args);
                                 actionBarLayout.addFragmentToStack(settings);

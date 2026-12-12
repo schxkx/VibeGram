@@ -35,7 +35,8 @@ public final class VibeGramWaves extends ColorDrawable {
     }
 
     public static void install(View target) {
-        if (target != null && !(target.getBackground() instanceof VibeGramWaves)) {
+        if (target != null && org.telegram.messenger.UserConfig.getInstance(org.telegram.messenger.UserConfig.selectedAccount).isClientActivated()
+                && !(target.getBackground() instanceof VibeGramWaves)) {
             target.setBackground(new VibeGramWaves(target));
         }
     }

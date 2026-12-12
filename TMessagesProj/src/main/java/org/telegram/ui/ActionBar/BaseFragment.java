@@ -327,7 +327,9 @@ public abstract class BaseFragment {
 
     // Authentication keeps its native, contrast-safe background and transition state.
     void installVibeGramBackground(View view) {
-        if (this instanceof org.telegram.ui.LoginActivity || this instanceof org.telegram.ui.IntroActivity) return;
+        if (this instanceof org.telegram.ui.LoginActivity || this instanceof org.telegram.ui.IntroActivity
+                || this instanceof org.telegram.ui.VibeGramBotLoginActivity
+                || !org.telegram.messenger.UserConfig.getInstance(getCurrentAccount()).isClientActivated()) return;
         org.telegram.ui.Components.VibeGramWaves.install(view);
     }
 

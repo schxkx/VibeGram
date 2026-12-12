@@ -95,8 +95,8 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
     public View createView(Context context) {
         actionBar.setAddToContainer(false);
 
-        ScrollView scrollView = new ScrollView(context);
-        scrollView.setFillViewport(true);
+        // A bounded root avoids measuring the pager and login button inside an unbounded ScrollView.
+        FrameLayout root = new FrameLayout(context);
 
         RLottieImageView themeIconView = new RLottieImageView(context);
         FrameLayout themeFrameLayout = new FrameLayout(context);
@@ -135,7 +135,7 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
                 }
             }
         };
-        scrollView.addView(frameContainerView, LayoutHelper.createScroll(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.LEFT | Gravity.TOP));
+        root.addView(frameContainerView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));
 
         darkThemeDrawable = new RLottieDrawable(R.raw.sun, dp(28), dp(28), true, null);
         darkThemeDrawable.setPlayInDirectionOfCustomEndFrame(true);
@@ -233,8 +233,11 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
             }
             startPressed = true;
 
-            presentFragment(new LoginActivity().setIntroView(frameContainerView, startMessagingButton), true);
-            destroyed = true;
+            if (presentFragment(new LoginActivity(), true, true)) {
+                destroyed = true;
+            } else {
+                startPressed = false;
+            }
         });
 
         botLoginButton = new TextView(context);
@@ -276,8 +279,11 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
 
                         NotificationCenter.getGlobalInstance().removeObserver(this, id);
                         AndroidUtilities.runOnUIThread(()->{
-                            presentFragment(new LoginActivity().setIntroView(frameContainerView, startMessagingButton), true);
-                            destroyed = true;
+                            if (presentFragment(new LoginActivity(), true, true)) {
+                                destroyed = true;
+                            } else {
+                                startPressed = false;
+                            }
                         }, 100);
                     }
                 }
@@ -287,7 +293,7 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
 
         frameContainerView.addView(themeFrameLayout, LayoutHelper.createFrame(64, 64, Gravity.TOP | Gravity.RIGHT, 0, themeMargin, themeMargin, 0));
 
-        fragmentView = scrollView;
+        fragmentView = root;
 
         NotificationCenter.getGlobalInstance().addWeakObserver(this, NotificationCenter.suggestedLangpack);
         NotificationCenter.getInstance(currentAccount).addWeakObserver(this, NotificationCenter.configLoaded);
@@ -305,7 +311,12 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
     @Override
     public void onResume() {
         super.onResume();
-        if (justCreated) {
+        if (!destroyed && startMessagingButton != null) {
+            startPressed = false;
+            startMessagingButton.setVisibility(View.VISIBLE);
+            startMessagingButton.setAlpha(1f);
+        }
+        if (justCreated && viewPager != null) {
             viewPager.setCurrentItem(LocaleController.isRTL ? INTRO_PAGE_COUNT - 1 : 0);
             justCreated = false;
         }
@@ -510,8 +521,8 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
     private void updateColors(boolean fromTheme) {
         if (fragmentView == null || startMessagingButtonBackground == null) return;
         final boolean dark = Theme.isCurrentThemeDark();
-        final int accent = dark ? 0xFF63D6CC : 0xFF087F79;
-        startMessagingButtonBackground.setColors(new int[]{VIBEGRAM_BUTTON_START, VIBEGRAM_BUTTON_END});
+        final int accent = dark ? 0xFFF0F2F5 : 0xFF087F79;
+        startMessagingButtonBackground.setColors(dark ? new int[]{0xFF444E58, 0xFF303840} : new int[]{VIBEGRAM_BUTTON_START, VIBEGRAM_BUTTON_END});
         fragmentView.setBackgroundColor(Theme.getColor(Theme.key_windowBackgroundWhite));
         switchLanguageTextView.setTextColor(accent);
         startMessagingButton.setTextColor(Color.WHITE);
