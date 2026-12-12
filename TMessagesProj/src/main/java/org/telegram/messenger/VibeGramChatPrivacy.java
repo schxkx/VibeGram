@@ -16,6 +16,7 @@ public final class VibeGramChatPrivacy {
     public static final int LOCKED=1, HIDDEN=2;
     private static final HashSet<String> unlocked=new HashSet<>();
     private static int epoch;
+    private static final java.util.HashMap<String,java.util.Set<Long>> hiddenCache = new java.util.HashMap<>();
     private static SharedPreferences prefs() { return ApplicationLoader.applicationContext.getSharedPreferences("vibegram_chat_privacy", Context.MODE_PRIVATE); }
     private static String prefix(int account) { return UserConfig.getInstance(account).getClientUserId()+":"; }
     private static String key(int account,long id) { return prefix(account)+id; }
@@ -33,26 +34,41 @@ public final class VibeGramChatPrivacy {
         int next=rules(account,id)^flag;
         if(next==0)prefs().edit().remove(key(account,id)).apply();
         else prefs().edit().putInt(key(account,id),next).apply();
+        synchronized(VibeGramChatPrivacy.class) { hiddenCache.remove(prefix(account)); }
         lock(account,id);
         NotificationCenter.getInstance(account).postNotificationName(NotificationCenter.dialogsNeedReload);
     }
-    public static ArrayList<Long> hidden(int account) {
-        ArrayList<Long> ids=new ArrayList<>();
-        if(ApplicationLoader.applicationContext==null)return ids;
+    private static synchronized java.util.Set<Long> hiddenSet(int account) {
+        if(ApplicationLoader.applicationContext==null)return java.util.Collections.emptySet();
         String prefix=prefix(account);
+        java.util.Set<Long> cached=hiddenCache.get(prefix);
+        if(cached!=null)return cached;
+        HashSet<Long> ids=new HashSet<>();
         for(Map.Entry<String,?> entry:prefs().getAll().entrySet()) {
             if(entry.getKey().startsWith(prefix) && entry.getValue() instanceof Integer && (((Integer)entry.getValue())&HIDDEN)!=0) {
                 try { ids.add(Long.parseLong(entry.getKey().substring(prefix.length()))); } catch(NumberFormatException ignored){}
             }
         }
+        java.util.Set<Long> result=java.util.Collections.unmodifiableSet(ids);
+        hiddenCache.put(prefix,result);
+        return result;
+    }
+    public static ArrayList<Long> hidden(int account) {
+        ArrayList<Long> ids=new ArrayList<>(hiddenSet(account));
+        java.util.Collections.sort(ids);
         return ids;
     }
     public static ArrayList<TLRPC.Dialog> filter(int account,ArrayList<TLRPC.Dialog> source) {
-        HashSet<Long> hidden=new HashSet<>(hidden(account));
+        java.util.Set<Long> hidden=hiddenSet(account);
         if(hidden.isEmpty() || source==null)return source;
-        ArrayList<TLRPC.Dialog> result=new ArrayList<>(source.size());
-        for(TLRPC.Dialog dialog:source) if(dialog!=null && !hidden.contains(dialog.id)) result.add(dialog);
-        return result;
+        ArrayList<TLRPC.Dialog> result=null;
+        for(int i=0;i<source.size();i++) {
+            TLRPC.Dialog dialog=source.get(i);
+            if(dialog!=null && hidden.contains(dialog.id)) {
+                if(result==null) { result=new ArrayList<>(source.size()); result.addAll(source.subList(0,i)); }
+            } else if(result!=null) result.add(dialog);
+        }
+        return result==null?source:result;
     }
     public interface Result { void accept(boolean ok); }
     public static void authenticate(String reason,Result callback) {

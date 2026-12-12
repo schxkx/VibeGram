@@ -42,10 +42,14 @@ public final class VibeGramHiddenChatsActivity extends UniversalFragment {
         from.showDialog(b.create());
     }
     @Override protected CharSequence getTitle(){return "Versteckte Chats";}
+    @Override public void onPause(){
+        if(listView!=null)listView.setVisibility(View.INVISIBLE);
+        super.onPause();
+    }
     @Override public void onResume(){
         super.onResume();
-        if(authEpoch!=VibeGramChatPrivacy.epoch()){finishFragment();return;}
-        if(listView!=null && listView.adapter!=null)listView.adapter.update(false);
+        if(authEpoch!=VibeGramChatPrivacy.epoch()){if(listView!=null)listView.setVisibility(View.INVISIBLE);finishFragment();return;}
+        if(listView!=null && listView.adapter!=null){listView.adapter.update(false);listView.setVisibility(View.VISIBLE);}
     }
     @Override protected void fillItems(ArrayList<UItem> items, UniversalAdapter adapter) {
         peers.clear();

@@ -13,7 +13,7 @@ import org.telegram.ui.Components.UniversalFragment;
 import org.telegram.ui.Components.VibeGramSnowOverlay;
 
 public final class VibeGramAlkuStyleActivity extends UniversalFragment {
-    private SharedPreferences prefs() { return VibeGramSnowOverlay.preferences(getParentActivity()); }
+    private SharedPreferences prefs() { return VibeGramSnowOverlay.preferences(org.telegram.messenger.ApplicationLoader.applicationContext); }
     @Override protected CharSequence getTitle() { return "AlkuGram Design"; }
     @Override protected void fillItems(ArrayList<UItem> items, UniversalAdapter adapter) {
         items.add(UItem.asHeader("Schriftarten"));

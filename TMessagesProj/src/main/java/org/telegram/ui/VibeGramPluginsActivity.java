@@ -40,7 +40,7 @@ public final class VibeGramPluginsActivity extends UniversalFragment {
         setHasOwnBackground(true);
         View view = super.createView(context);
         listView.setSections();
-        listView.setSectionsDrawBackground(true);
+        listView.setSectionsDrawBackground(false);
         return view;
     }
 

@@ -19077,6 +19077,16 @@ public class ChatActivity extends BaseFragment implements
 
         @Override
         public boolean dispatchTouchEvent(MotionEvent ev) {
+            if (org.telegram.messenger.VibeGramChatPrivacy.needsUnlock(currentAccount, dialog_id)) {
+                if (vibeGramPrivacyCover != null && vibeGramPrivacyCover.getParent() == this) {
+                    MotionEvent copy = MotionEvent.obtain(ev);
+                    try {
+                        copy.offsetLocation(-vibeGramPrivacyCover.getLeft(), -vibeGramPrivacyCover.getTop());
+                        vibeGramPrivacyCover.dispatchTouchEvent(copy);
+                    } finally { copy.recycle(); }
+                }
+                return true;
+            }
             if (messageMetricsView != null) {
                 messageMetricsView.setIsUserActive();
             }
@@ -19389,6 +19399,11 @@ public class ChatActivity extends BaseFragment implements
 
         @Override
         protected void dispatchDraw(Canvas canvas) {
+            if (org.telegram.messenger.VibeGramChatPrivacy.needsUnlock(currentAccount, dialog_id)) {
+                canvas.drawColor(getThemedColor(Theme.key_windowBackgroundWhite) | 0xff000000);
+                if (vibeGramPrivacyCover != null && vibeGramPrivacyCover.getParent() == this) super.drawChild(canvas, vibeGramPrivacyCover, getDrawingTime());
+                return;
+            }
             chatActivityEnterView.checkAnimation();
             updateChatListViewTopPadding();
             if (invalidateMessagesVisiblePart || (chatListItemAnimator != null && chatListItemAnimator.isRunning())) {
@@ -19905,7 +19920,7 @@ public class ChatActivity extends BaseFragment implements
         }
 
         private boolean isFullSizeIgnoreInsetsChild(View child) {
-            return child != null && (child == backgroundView
+            return child != null && (child == backgroundView || child == vibeGramPrivacyCover
                 || child == blurredView || child == searchViewPager
                 || child == fireworksOverlay || child == chatActivityFadeView
                 || child == messagesSearchListContainer

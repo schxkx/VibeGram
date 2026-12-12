@@ -55,12 +55,14 @@ public class VibeGramRoundedSheetDrawable extends Drawable {
             outline.setStyle(Paint.Style.STROKE);
             outline.setStrokeWidth(dp(1));
             outline.setColor(Theme.isCurrentThemeDark() ? 0x55FFFFFF : 0x553C3C43);
+            outline.setAlpha(Math.round(85f * drawableAlpha / 255f));
             canvas.drawPath(path, outline);
             outline.setStyle(Paint.Style.FILL);
         }
         canvas.restore();
 
         grabberPaint.setColor(Theme.isCurrentThemeDark() ? 0x4DFFFFFF : 0x4D3C3C43);
+        grabberPaint.setAlpha(Math.round(77f * drawableAlpha / 255f));
         final float w = dp(36), h = dp(5);
         rect.set(b.centerX() - w / 2f, b.top + dp(5), b.centerX() + w / 2f, b.top + dp(5) + h);
         canvas.drawRoundRect(rect, h / 2f, h / 2f, grabberPaint);
@@ -71,6 +73,9 @@ public class VibeGramRoundedSheetDrawable extends Drawable {
         padding.set(0, dp(6), 0, 0);
         return true;
     }
+
+    @Override
+    public int getAlpha() { return drawableAlpha; }
 
     @Override
     public void setAlpha(int alpha) {
