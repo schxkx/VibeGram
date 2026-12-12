@@ -27,6 +27,7 @@ public class VibeGramRoundedSheetDrawable extends Drawable {
     public static final int RADIUS = 38;
 
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private int drawableAlpha = 255;
     private final Paint grabberPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Path path = new Path();
     private final RectF rect = new RectF();
@@ -46,7 +47,8 @@ public class VibeGramRoundedSheetDrawable extends Drawable {
         path.addRoundRect(rect, radii, Path.Direction.CW);
         canvas.save();
         canvas.clipRect(b);
-        paint.setAlpha(Math.round(255f * org.telegram.messenger.ApplicationLoader.applicationContext.getSharedPreferences("vibegram_glass", 0).getInt("sheet_opacity", 100) / 100f));
+        int opacity = org.telegram.messenger.ApplicationLoader.applicationContext.getSharedPreferences("vibegram_glass", 0).getInt("sheet_opacity", 100);
+        paint.setAlpha(Math.round(drawableAlpha * Math.max(50, Math.min(100, opacity)) / 100f));
         canvas.drawPath(path, paint);
         if (org.telegram.messenger.VibeGramAdvanced.enabled("alku_sheet_border")) {
             Paint outline = grabberPaint;
@@ -72,7 +74,7 @@ public class VibeGramRoundedSheetDrawable extends Drawable {
 
     @Override
     public void setAlpha(int alpha) {
-        paint.setAlpha(alpha);
+        drawableAlpha = Math.max(0, Math.min(255, alpha));
         invalidateSelf();
     }
 

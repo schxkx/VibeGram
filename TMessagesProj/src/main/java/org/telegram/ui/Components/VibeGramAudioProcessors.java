@@ -52,7 +52,9 @@ public final class VibeGramAudioProcessors {
             if (v == appliedVersion) return;
             appliedVersion = v;
             active = VibeGramEqualizer.isEnabled();
-            if (!active) return;
+            if (z1 != null) for (double[] state : z1) java.util.Arrays.fill(state, 0d);
+            if (z2 != null) for (double[] state : z2) java.util.Arrays.fill(state, 0d);
+            if (!active || sampleRate <= 0) { active = false; return; }
             final float[] gains = VibeGramEqualizer.getGains();
             float maxBoost = 0;
             boolean any = false;
@@ -80,7 +82,8 @@ public final class VibeGramAudioProcessors {
             final int remaining = input.remaining();
             if (remaining == 0) return;
             updateFilters();
-            final ByteBuffer out = replaceOutputBuffer(remaining);
+            final ByteBuffer out = replaceOutputBuffer(remaining).order(java.nio.ByteOrder.nativeOrder());
+            input.order(java.nio.ByteOrder.nativeOrder());
             if (!active || channels <= 0 || z1 == null) {
                 out.put(input);
                 out.flip();

@@ -327,6 +327,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
     @Override
     public void onResume() {
         super.onResume();
+        checkUi_optionalTabsVisible(false);
         blur3_updateColors();
         checkContactsTabBadge();
         checkUnreadCount(true);
@@ -1172,8 +1173,9 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
 
     private void checkUi_optionalTabsVisible(boolean animated) {
         if (tabsView != null) {
-            tabsView.setViewVisible(tabs[INDEX_NEWS], newsTabShown, animated);
-            tabsView.setViewVisible(tabs[INDEX_CONTACTS], !newsTabShown, animated);
+            final boolean secondary = !org.telegram.messenger.VibeGramAdvanced.enabled("alku_hide_secondary_tab");
+            tabsView.setViewVisible(tabs[INDEX_NEWS], newsTabShown && secondary, animated);
+            tabsView.setViewVisible(tabs[INDEX_CONTACTS], !newsTabShown && secondary, animated);
             tabsView.setViewVisible(tabs[INDEX_SETTINGS], !callsTabShown, animated);
             tabsView.setViewVisible(tabs[INDEX_CALLS], callsTabShown, animated);
         }
