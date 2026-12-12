@@ -71,6 +71,7 @@ public final class VibeGramSettingsActivity extends UniversalFragment {
 
     @Override
     protected void fillItems(ArrayList<UItem> items, UniversalAdapter adapter) {
+        items.add(MenuRow.Factory.of(UZBEK_EXTRAS, R.drawable.msg_customize, "Vibe Extras"));
         items.add(UItem.asHeader("Erscheinungsbild & Medien"));
         items.add(MenuRow.Factory.of(APPEARANCE_EXTRAS, R.drawable.msg_gallery, "Design & Chatliste"));
         items.add(MenuRow.Factory.of(ALKU_STYLE, R.drawable.msg_customize, "AlkuGram Design"));
@@ -85,7 +86,6 @@ public final class VibeGramSettingsActivity extends UniversalFragment {
         items.add(MenuRow.Factory.of(PLUGINS, R.drawable.msg2_devices, "Plugins"));
         items.add(MenuRow.Factory.of(LARP_TOOLS, R.drawable.msg2_folder, "VibeGram Tools"));
         items.add(MenuRow.Factory.of(ADVANCED, R.drawable.msg_stats, "Advanced Features"));
-        items.add(MenuRow.Factory.of(UZBEK_EXTRAS, R.drawable.msg2_language, "UzbekGram Extras"));
         items.add(MenuRow.Factory.of(DIAGNOSTICS, R.drawable.msg_search, "Developer & Diagnose"));
         if (!org.telegram.messenger.VibeGramAdvanced.webShortcut().isEmpty()) {
             items.add(MenuRow.Factory.of(WEB_SHORTCUT, R.drawable.msg_search, "Mein Web-Schnellzugriff", "Gespeicherte HTTPS-Seite öffnen"));

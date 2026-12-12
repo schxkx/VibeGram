@@ -28,7 +28,7 @@ public final class VibeGramUzbekExtrasActivity extends UniversalFragment {
     private static final int SORT = 1, EMOJI = 2, REAR = 3, WAVES = 4, POWER = 5,
             PROXY = 6, WEB_EDIT = 7, WEB_OPEN = 8, REGEX = 9, GHOST = 10, MUSIC = 11;
 
-    @Override protected CharSequence getTitle() { return "UzbekGram Extras"; }
+    @Override protected CharSequence getTitle() { return "Vibe Extras"; }
 
     @Override public void onResume() {
         super.onResume();
