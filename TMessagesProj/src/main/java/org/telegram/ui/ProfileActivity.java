@@ -13118,7 +13118,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         SpannableStringBuilder label = new SpannableStringBuilder(original);
         int start = label.length();
         // Local display marker; official account badges are unchanged.
-        label.append(" ★ lokal");
+        label.append(" ★");
         label.setSpan(new android.text.style.RelativeSizeSpan(0.78f), start, label.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         label.setSpan(new android.text.style.ForegroundColorSpan(getThemedColor(Theme.key_windowBackgroundWhiteGrayText)), start, label.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         for (int icon : icons) {
@@ -13227,7 +13227,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             lp.topMargin = dp(8);
             lp.rightMargin = dp(8);
             shelf.addView(card, lp);
-            TextView tag = vibegramGiftCardText(getContext(), "★ lokal", 10, 0xFFFFFFFF, Gravity.CENTER);
+            TextView tag = vibegramGiftCardText(getContext(), "★ Vorschau", 10, 0xFFFFFFFF, Gravity.CENTER);
             tag.setBackgroundColor(0xFF202124);
             card.addView(tag, new LinearLayout.LayoutParams(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT));
             BackupImageView model = new BackupImageView(getContext());
@@ -13385,7 +13385,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         if (number) vibegramAppendLocalStar(value, true);
         value.append(vibegramIdentityLink(field, identities[0]));
         if (!number && identities.length == 1) vibegramAppendLocalStar(value, false);
-        CharSequence subtitle = (number ? getString(R.string.AnonymousNumber) : getString(R.string.Username)) + " · ★ lokal";
+        CharSequence subtitle = (number ? getString(R.string.AnonymousNumber) : getString(R.string.Username)) + " · ★ Vorschau";
         if (!number && identities.length > 1) {
             SpannableStringBuilder extra = new SpannableStringBuilder();
             for (int i = 1; i < identities.length; i++) {
@@ -13397,7 +13397,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             int placeholder = also.toString().indexOf("%1$s");
             if (placeholder >= 0) also.replace(placeholder, placeholder + 4, extra);
             else { also.clear(); also.append("sowie ").append(extra); }
-            subtitle = also.append(" · ★ lokal");
+            subtitle = also.append(" · ★ Vorschau");
         }
         cell.setTextAndValue(value, subtitle, position == numberRow || position == setUsernameRow);
         cell.setContentDescriptionValueFirst(false);
