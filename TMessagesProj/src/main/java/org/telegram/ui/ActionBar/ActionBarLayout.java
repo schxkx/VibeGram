@@ -1504,9 +1504,7 @@ public class ActionBarLayout extends FrameLayout implements INavigationLayout, F
         }
         lastFragment.setTitleOverlayTextIfActionBarAttached(titleOverlayText, titleOverlayTextId, overlayAction);
         lastFragment.attachSheets(containerViewBack);
-        if (!lastFragment.hasOwnBackground && fragmentView.getBackground() == null) {
-            org.telegram.ui.Components.VibeGramWaves.install(fragmentView);
-        }
+        org.telegram.ui.Components.VibeGramWaves.install(fragmentView);
         lastFragment.onResume();
         if (themeAnimatorSet != null) {
             presentingFragmentDescriptions = lastFragment.getThemeDescriptions();
@@ -2187,9 +2185,7 @@ public class ActionBarLayout extends FrameLayout implements INavigationLayout, F
         fragment.onResume();
 
         currentActionBar = fragment.actionBar;
-        if (!fragment.hasOwnBackground && fragmentView.getBackground() == null) {
-            org.telegram.ui.Components.VibeGramWaves.install(fragmentView);
-        }
+        org.telegram.ui.Components.VibeGramWaves.install(fragmentView);
 
         LayoutContainer temp = containerView;
         containerView = containerViewBack;
@@ -2515,9 +2511,7 @@ public class ActionBarLayout extends FrameLayout implements INavigationLayout, F
                 parent.removeView(fragmentView);
             }
         }
-        if (!fragment.hasOwnBackground && fragmentView.getBackground() == null) {
-            org.telegram.ui.Components.VibeGramWaves.install(fragmentView);
-        }
+        org.telegram.ui.Components.VibeGramWaves.install(fragmentView);
         containerView.addView(fragmentView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));
         containerView.setShouldHandleBottomInsets(fragment.getEdgeToEdgeSupportMode());
         containerView.setDrawNavigationBar(fragment.drawEdgeNavigationBar());
@@ -2550,9 +2544,7 @@ public class ActionBarLayout extends FrameLayout implements INavigationLayout, F
                 parent.removeView(fragmentView);
             }
         }
-        if (!fragment.hasOwnBackground && fragmentView.getBackground() == null) {
-            org.telegram.ui.Components.VibeGramWaves.install(fragmentView);
-        }
+        org.telegram.ui.Components.VibeGramWaves.install(fragmentView);
         containerView.addView(fragmentView, Utilities.clamp(position, containerView.getChildCount(), 0), LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));
         containerView.setShouldHandleBottomInsets(fragment.getEdgeToEdgeSupportMode());
         containerView.setDrawNavigationBar(fragment.drawEdgeNavigationBar());
@@ -2743,9 +2735,7 @@ public class ActionBarLayout extends FrameLayout implements INavigationLayout, F
                 presentingFragmentDescriptions = previousFragment.getThemeDescriptions();
             }
             currentActionBar = previousFragment.actionBar;
-            if (!previousFragment.hasOwnBackground && fragmentView.getBackground() == null) {
-                org.telegram.ui.Components.VibeGramWaves.install(fragmentView);
-            }
+            org.telegram.ui.Components.VibeGramWaves.install(fragmentView);
 
             if (needAnimation) {
                 transitionAnimationStartTime = System.currentTimeMillis();
@@ -2914,9 +2904,7 @@ public class ActionBarLayout extends FrameLayout implements INavigationLayout, F
         previousFragment.onResume();
         previousFragment.onBecomeFullyVisible();
         currentActionBar = previousFragment.actionBar;
-        if (!previousFragment.hasOwnBackground && fragmentView.getBackground() == null) {
-            org.telegram.ui.Components.VibeGramWaves.install(fragmentView);
-        }
+        org.telegram.ui.Components.VibeGramWaves.install(fragmentView);
     }
 
     public void showLastFragment() {
