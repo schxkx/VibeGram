@@ -290,7 +290,7 @@ public class UniversalAdapter extends AdapterWithDiffUtils {
         for (int i = 0; i < whiteSections.size(); ++i) {
             Section section = whiteSections.get(i);
             if (section.end < 0) continue;
-            listView.drawSectionBackground(canvas, section.start, section.end, getThemedColor(dialog ? Theme.key_dialogBackground : Theme.key_windowBackgroundWhite));
+            listView.drawSectionBackground(canvas, section.start, section.end, dialog ? getThemedColor(Theme.key_dialogBackground) : (getThemedColor(Theme.key_windowBackgroundWhite) & 0x00FFFFFF) | 0x88000000);
         }
     }
 
