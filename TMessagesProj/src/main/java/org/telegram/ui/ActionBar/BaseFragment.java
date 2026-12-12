@@ -321,6 +321,7 @@ public abstract class BaseFragment {
         }
 
         onViewCreated(view);
+        org.telegram.ui.Components.VibeGramWaves.install(view);
         return view;
     }
 
