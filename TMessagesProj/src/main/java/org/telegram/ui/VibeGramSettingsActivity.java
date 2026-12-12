@@ -50,7 +50,7 @@ public final class VibeGramSettingsActivity extends UniversalFragment {
         View view = super.createView(context);
         org.telegram.ui.Components.VibeGramWaves.install(view);
         listView.setSections();
-        listView.setSectionsDrawBackground(true);
+        listView.setSectionsDrawBackground(false);
         return view;
     }
 
@@ -499,7 +499,7 @@ public final class VibeGramSettingsActivity extends UniversalFragment {
             setLayoutParams(new androidx.recyclerview.widget.RecyclerView.LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT));
             setGravity(Gravity.CENTER_VERTICAL);
             setLayoutDirection(LocaleController.isRTL ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR);
-            setPaddingRelative(dp(mainMenu ? 30 : 18), dp(mainMenu ? 16 : 10), dp(mainMenu ? 26 : 16), dp(mainMenu ? 16 : 10));
+            setPaddingRelative(dp(30), dp(16), dp(26), dp(16));
             setMinimumHeight(dp(52));
             setWillNotDraw(false);
 
@@ -570,7 +570,7 @@ public final class VibeGramSettingsActivity extends UniversalFragment {
         }
 
         @Override public void updateColors() {
-            int accent = mainMenu ? (Theme.isCurrentThemeDark() ? 0xFFFFAA98 : 0xFFBA4938) : Theme.getColor(Theme.key_windowBackgroundWhiteBlueIcon, resourcesProvider);
+            int accent = Theme.getColor(Theme.key_windowBackgroundWhiteBlueIcon, resourcesProvider);
             iconView.setColorFilter(accent);
             valueView.setTextColor(accent);
             titleView.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlackText, resourcesProvider));
@@ -595,18 +595,16 @@ public final class VibeGramSettingsActivity extends UniversalFragment {
         }
 
         @Override protected void onDraw(Canvas canvas) {
-            if (mainMenu) {
+            {
                 cardPaint.setStyle(Paint.Style.FILL);
-                cardPaint.setColor(Theme.isCurrentThemeDark() ? 0xF5262934 : 0xF5FFFDFC);
-                canvas.drawRoundRect(dp(10), dp(4), getWidth() - dp(10), getHeight() - dp(4), dp(19), dp(19), cardPaint);
                 cardPaint.setStyle(Paint.Style.STROKE);
                 cardPaint.setStrokeWidth(dp(1));
-                cardPaint.setColor(Theme.isCurrentThemeDark() ? 0xFF3A3C48 : 0xFFF0E1DB);
+                cardPaint.setColor(Theme.isCurrentThemeDark() ? 0x8065C8C4 : 0x80507578);
                 canvas.drawRoundRect(dp(10), dp(4), getWidth() - dp(10), getHeight() - dp(4), dp(19), dp(19), cardPaint);
                 cardPaint.setStyle(Paint.Style.FILL);
             }
             super.onDraw(canvas);
-            if (divider && !mainMenu) {
+            if (false && divider && !mainMenu) {
                 float start = LocaleController.isRTL ? 0 : dp(60);
                 float end = LocaleController.isRTL ? getWidth() - dp(60) : getWidth();
                 if (end > start) canvas.drawRect(start, getHeight() - 1, end, getHeight(), dividerPaint);
