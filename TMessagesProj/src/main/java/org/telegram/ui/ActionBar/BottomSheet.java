@@ -1362,7 +1362,9 @@ public class BottomSheet extends Dialog implements BaseFragment.AttachedSheet {
         touchSlop = vc.getScaledTouchSlop();
 
         Rect padding = new Rect();
-        shadowDrawable = new FilterTrackingDrawable(context.getResources().getDrawable(R.drawable.sheet_shadow_round).mutate());
+        shadowDrawable = new FilterTrackingDrawable(org.telegram.messenger.VibeGramAdvanced.enabled("alku_rounded_sheets")
+                ? new org.telegram.ui.Components.VibeGramRoundedSheetDrawable()
+                : context.getResources().getDrawable(R.drawable.sheet_shadow_round).mutate());
         shadowDrawable.setColorFilter(themedBackgroundFilter = new PorterDuffColorFilter(internalBackgroundColor = getThemedColor(Theme.key_dialogBackground), PorterDuff.Mode.MULTIPLY));
         shadowDrawable.getPadding(padding);
         backgroundPaddingLeft = padding.left;

@@ -28,11 +28,11 @@ public final class VibeGramExtraSettingsActivity extends UniversalFragment {
     public VibeGramExtraSettingsActivity(int page) { this.page = page; }
     private static final String[] KEYS = {
         "disable_quick_reaction", "compact_timestamp", "compact_seconds", "no_link_preview_send",
-        "hide_chat_thumbs", "hide_chat_hints", "hide_greeting_stickers", "hide_compose_button", "hide_story_button"
+        "hide_chat_thumbs", "hide_chat_hints", "hide_greeting_stickers", "hide_compose_button", "hide_story_button", "alku_avatar_unread", "alku_rounded_sheets"
     };
     private static final String[] LABELS = {
         "Doppeltipp-Reaktionen deaktivieren", "Kompakte Uhrzeit statt Datum", "Sekunden in kompakter Uhrzeit", "Text ohne Linkvorschau senden",
-        "Medienvorschauen in Chatliste ausblenden", "Chatlisten-Hinweise ausblenden", "Begrüßungssticker ausblenden", "Neue Nachricht: Button ausblenden", "Story erstellen: Button ausblenden"
+        "Medienvorschauen in Chatliste ausblenden", "Chatlisten-Hinweise ausblenden", "Begrüßungssticker ausblenden", "Neue Nachricht: Button ausblenden", "Story erstellen: Button ausblenden", "Ungelesene Privatnachrichten am Gruppenavatar", "iOS-Bottom-Sheets mit Griff"
     };
     @Override protected CharSequence getTitle() {
         return page == 0 ? "Chat & Nachrichten" : page == 1 ? "Design & Chatliste" : "Developer & Diagnose";
@@ -53,6 +53,9 @@ public final class VibeGramExtraSettingsActivity extends UniversalFragment {
             add(items,4); add(items,5);
             items.add(UItem.asHeader("Bedienung"));
             add(items,6); add(items,7); add(items,8);
+            items.add(UItem.asHeader("AlkuGram-Extras"));
+            add(items,9); add(items,10);
+            items.add(UItem.asShadow("Avatarzähler verwenden nur den ungelesenen Stand des eigenen Accounts. Neue Bottom-Sheets erhalten 38 dp Ecken und einen Griff."));
             items.add(UItem.asShadow("Änderungen an bereits geöffneten Ansichten werden ggf. erst nach erneutem Öffnen der App sichtbar. Die Story- und Nachrichtenfunktionen bleiben über andere native Menüs erreichbar."));
         } else {
             items.add(UItem.asHeader("Systemdiagnose"));

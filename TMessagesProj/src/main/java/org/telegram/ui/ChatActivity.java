@@ -6788,6 +6788,7 @@ public class ChatActivity extends BaseFragment implements
                             canvas.translate(dp(24) * getSideMenuAlpha(), 0f);
                         }
                         imageReceiver.draw(canvas);
+                        org.telegram.ui.Components.VibeGramAvatarBadge.draw(canvas, imageReceiver, message, imageReceiver.getAlpha());
                         canvas.restore();
 
                         if (!replaceAnimation && child.getTranslationY() != 0) {
