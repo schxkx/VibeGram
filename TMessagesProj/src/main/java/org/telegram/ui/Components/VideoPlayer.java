@@ -1618,6 +1618,9 @@ public class VideoPlayer implements Player.Listener, VideoListener, AnalyticsLis
         delegate = videoPlayerDelegate;
     }
 
+    private boolean vibeGramMusicEqualizer;
+    public void setVibeGramMusicEqualizer(boolean enabled) { vibeGramMusicEqualizer = enabled; }
+
     public void setAudioVisualizerDelegate(AudioVisualizerDelegate audioVisualizerDelegate) {
         this.audioVisualizerDelegate = audioVisualizerDelegate;
     }
@@ -1836,9 +1839,9 @@ public class VideoPlayer implements Player.Listener, VideoListener, AnalyticsLis
             return new DefaultAudioSink.Builder(context)
                     .setEnableFloatOutput(enableFloatOutput)
                     .setEnableAudioTrackPlaybackParams(enableAudioTrackPlaybackParams)
-                    .setAudioProcessors(new AudioProcessor[]{
-                            new TeeAudioProcessor(new VisualizerBufferSink())
-                    })
+                    .setAudioProcessors(vibeGramMusicEqualizer ? new AudioProcessor[]{
+                            new VibeGramAudioProcessors.Equalizer(), new TeeAudioProcessor(new VisualizerBufferSink())
+                    } : new AudioProcessor[]{ new TeeAudioProcessor(new VisualizerBufferSink()) })
                     .build();
         }
     }

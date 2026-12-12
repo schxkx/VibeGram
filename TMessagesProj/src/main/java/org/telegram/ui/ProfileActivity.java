@@ -4321,6 +4321,12 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     }
                 }
                 if (!savedMusicList.list.isEmpty()) {
+                    final MediaController controller = MediaController.getInstance();
+                    if (org.telegram.messenger.VibeGramAdvanced.enabled("alku_profile_music_tap") && controller.currentSavedMusicList == savedMusicList && controller.isPlayingMessage(savedMusicList.list.get(0))) {
+                        if (controller.isMessagePaused()) controller.playMessage(savedMusicList.list.get(0));
+                        else controller.pauseMessage(savedMusicList.list.get(0));
+                        return;
+                    }
                     boolean sameList = false;
                     if (
                         MediaController.getInstance().currentSavedMusicList != savedMusicList ||
@@ -4336,6 +4342,15 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     if (!sameList) MediaController.getInstance().playMessage(savedMusicList.list.get(0));
                     showDialog(new AudioPlayerAlert(getContext(), getResourceProvider()));
                 }
+            });
+
+            musicView.setOnLongClickListener(v -> {
+                if (!org.telegram.messenger.VibeGramAdvanced.enabled("alku_profile_music_tap")) return false;
+                if (savedMusicList != null && MediaController.getInstance().currentSavedMusicList == savedMusicList && !savedMusicList.list.isEmpty()) {
+                    showDialog(new AudioPlayerAlert(getContext(), getResourceProvider()));
+                    return true;
+                }
+                return false;
             });
 
             actionsView = new ProfileActionsView(context, dp(74));

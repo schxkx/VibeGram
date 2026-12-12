@@ -46,7 +46,16 @@ public class VibeGramRoundedSheetDrawable extends Drawable {
         path.addRoundRect(rect, radii, Path.Direction.CW);
         canvas.save();
         canvas.clipRect(b);
+        paint.setAlpha(Math.round(255f * org.telegram.messenger.ApplicationLoader.applicationContext.getSharedPreferences("vibegram_glass", 0).getInt("sheet_opacity", 100) / 100f));
         canvas.drawPath(path, paint);
+        if (org.telegram.messenger.VibeGramAdvanced.enabled("alku_sheet_border")) {
+            Paint outline = grabberPaint;
+            outline.setStyle(Paint.Style.STROKE);
+            outline.setStrokeWidth(dp(1));
+            outline.setColor(Theme.isCurrentThemeDark() ? 0x55FFFFFF : 0x553C3C43);
+            canvas.drawPath(path, outline);
+            outline.setStyle(Paint.Style.FILL);
+        }
         canvas.restore();
 
         grabberPaint.setColor(Theme.isCurrentThemeDark() ? 0x4DFFFFFF : 0x4D3C3C43);

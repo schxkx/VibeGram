@@ -266,10 +266,12 @@ public class ProfileMusicView extends View {
         } else if (event.getAction() == MotionEvent.ACTION_CANCEL) {
             bounce.setPressed(false);
         } else if (event.getAction() == MotionEvent.ACTION_UP) {
-            if (bounce.isPressed()) {
-                performClick();
+            final boolean pressed = bounce.isPressed();
+            if (pressed) {
+                if (!isLongClickable() || event.getEventTime() - event.getDownTime() < android.view.ViewConfiguration.getLongPressTimeout() || !performLongClick()) performClick();
             }
             bounce.setPressed(false);
+            return pressed;
         }
         return bounce.isPressed();
     }
