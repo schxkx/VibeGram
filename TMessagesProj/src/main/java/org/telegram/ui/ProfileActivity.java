@@ -13114,11 +13114,11 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         if (prefs.getBoolean(vibegramPreviewKey("major"), false)) icons.add(R.drawable.filled_rating_crown);
         if (!vibegramInlineValue("organization").isEmpty()) icons.add(R.drawable.msg_admins);
         if (icons.isEmpty() && vibegramInlineValue("usernames").isEmpty()
-                && vibegramInlineValue("number").isEmpty()) return original;
+                && vibegramInlineValue("number").isEmpty() && vibegramSavedGiftUrls().isEmpty()) return original;
         SpannableStringBuilder label = new SpannableStringBuilder(original);
         int start = label.length();
         // Local display marker; official account badges are unchanged.
-        label.append(" ★");
+        label.append(" ★ = Demo");
         label.setSpan(new android.text.style.RelativeSizeSpan(0.78f), start, label.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         label.setSpan(new android.text.style.ForegroundColorSpan(getThemedColor(Theme.key_windowBackgroundWhiteGrayText)), start, label.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         for (int icon : icons) {
@@ -13135,7 +13135,13 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
 
     private boolean vibegramShowSpecialsProfilePanel() {
         final long own = getUserConfig().getClientUserId();
-        return vibegramIsOwnProfile() && (VibeGramSpecialsActivity.enabled(own, "animated") || VibeGramSpecialsActivity.enabled(own, "music"));
+        return vibegramIsOwnProfile() && (vibegramHasCollectibleDemo() || VibeGramSpecialsActivity.enabled(own, "animated") || VibeGramSpecialsActivity.enabled(own, "music"));
+    }
+
+    private boolean vibegramHasCollectibleDemo() {
+        return !vibegramInlineValue("usernames").isEmpty()
+                || !vibegramInlineValue("number").isEmpty()
+                || !vibegramSavedGiftUrls().isEmpty();
     }
 
     private boolean vibegramIsOwnProfile() {
@@ -13207,6 +13213,10 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             release();
             if (!vibegramIsOwnProfile() || getParentActivity() == null) return;
             final long own = getUserConfig().getClientUserId();
+            if (vibegramHasCollectibleDemo()) {
+                TextView legend = caption("★ = Demo · keine echten NFT-Besitznachweise", 13);
+                addView(legend, new LinearLayout.LayoutParams(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT));
+            }
             if (VibeGramSpecialsActivity.enabled(own, "animated")) {
                 addView(new VibeGramSpecialsActivity.OrbitView(getContext(), VibeGramSpecialsActivity.style(own)),
                         new LinearLayout.LayoutParams(LayoutHelper.MATCH_PARENT, dp(112)));
@@ -13227,7 +13237,8 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             lp.topMargin = dp(8);
             lp.rightMargin = dp(8);
             shelf.addView(card, lp);
-            TextView tag = vibegramGiftCardText(getContext(), "★ Vorschau", 10, 0xFFFFFFFF, Gravity.CENTER);
+            TextView tag = vibegramGiftCardText(getContext(), "★", 10, 0xFFFFFFFF, Gravity.CENTER);
+            tag.setContentDescription("Demo-Geschenk, kein Besitznachweis");
             tag.setBackgroundColor(0xFF202124);
             card.addView(tag, new LinearLayout.LayoutParams(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT));
             BackupImageView model = new BackupImageView(getContext());
@@ -13380,24 +13391,23 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         if (!formatted.isEmpty()) preview = formatted;
         boolean number = "number".equals(field);
         String[] identities = number || formatted.isEmpty() ? new String[]{preview} : preview.split(", ");
-        // Compact star marker; the subtitle explains its local-only meaning.
+        // Compact star marker; the shared profile legend explains its demo-only meaning.
         SpannableStringBuilder value = new SpannableStringBuilder();
-        if (number) vibegramAppendLocalStar(value, true);
         value.append(vibegramIdentityLink(field, identities[0]));
-        if (!number && identities.length == 1) vibegramAppendLocalStar(value, false);
-        CharSequence subtitle = (number ? getString(R.string.AnonymousNumber) : getString(R.string.Username)) + " · ★ Vorschau";
+        vibegramAppendLocalStar(value, false);
+        CharSequence subtitle = number ? getString(R.string.AnonymousNumber) : getString(R.string.Username);
         if (!number && identities.length > 1) {
             SpannableStringBuilder extra = new SpannableStringBuilder();
             for (int i = 1; i < identities.length; i++) {
                 if (i > 1) extra.append(", ");
                 extra.append(vibegramIdentityLink(field, identities[i]));
+                vibegramAppendLocalStar(extra, false);
             }
-            vibegramAppendLocalStar(extra, false);
             SpannableStringBuilder also = new SpannableStringBuilder(getString(R.string.UsernameAlso));
             int placeholder = also.toString().indexOf("%1$s");
             if (placeholder >= 0) also.replace(placeholder, placeholder + 4, extra);
             else { also.clear(); also.append("sowie ").append(extra); }
-            subtitle = also.append(" · ★ Vorschau");
+            subtitle = also;
         }
         cell.setTextAndValue(value, subtitle, position == numberRow || position == setUsernameRow);
         cell.setContentDescriptionValueFirst(false);
