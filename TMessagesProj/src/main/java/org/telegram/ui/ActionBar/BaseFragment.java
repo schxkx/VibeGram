@@ -329,6 +329,8 @@ public abstract class BaseFragment {
     void installVibeGramBackground(View view) {
         if (this instanceof org.telegram.ui.LoginActivity || this instanceof org.telegram.ui.IntroActivity
                 || this instanceof org.telegram.ui.VibeGramBotLoginActivity
+                // Chat wallpaper is already managed by SizeNotifierFrameLayout.
+                || this instanceof org.telegram.ui.ChatActivity
                 || !org.telegram.messenger.UserConfig.getInstance(getCurrentAccount()).isClientActivated()) return;
         org.telegram.ui.Components.VibeGramWaves.install(view);
     }

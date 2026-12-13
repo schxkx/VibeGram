@@ -84,8 +84,8 @@ public abstract class UniversalFragment extends BaseFragment {
             listView.setSectionsDrawBackground(false);
             VibeGramGlassSections sections = new VibeGramGlassSections();
             listView.setSectionsBackgroundDrawer(sections::draw);
+            listView.setBackgroundColor(android.graphics.Color.TRANSPARENT);
         }
-        listView.setBackgroundColor(android.graphics.Color.TRANSPARENT);
         contentView.addView(listView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));
 
         return fragmentView = contentView;
