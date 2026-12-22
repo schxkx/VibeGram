@@ -1,18 +1,20 @@
-name: APK artifact comparison tests
+name: Python build tooling tests
 
 on:
   pull_request:
     paths:
       - 'apkdiff.py'
       - 'apkfrombundle.py'
-      - 'tests/test_artifact_comparison.py'
+      - 'Tools/configure-vibegram-ci.py'
+      - 'tests/test_*.py'
       - '.github/workflows/artifact-checks.yml'
   push:
     branches: [master]
     paths:
       - 'apkdiff.py'
       - 'apkfrombundle.py'
-      - 'tests/test_artifact_comparison.py'
+      - 'Tools/configure-vibegram-ci.py'
+      - 'tests/test_*.py'
       - '.github/workflows/artifact-checks.yml'
 
 permissions:
@@ -26,4 +28,4 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m unittest discover -s tests -p 'test_artifact_comparison.py' -v
+      - run: python -m unittest discover -s tests -p 'test_*.py' -v
