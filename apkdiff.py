@@ -1,63 +1,72 @@
+"""Compare the contents of two APK ZIP archives, excluding v1 signing records."""
 import sys
-from zipfile import ZipFile
+import zlib
+from zipfile import BadZipFile, ZipFile
+
+
+FILES_TO_IGNORE = {"META-INF/MANIFEST.MF", "META-INF/CERT.RSA", "META-INF/CERT.SF"}
+
 
 def compareFiles(first, second):
-	while True:
-		firstBytes = first.read(4096)
-		secondBytes = second.read(4096)
-		if firstBytes != secondBytes:
-			return False
+    while True:
+        first_bytes = first.read(65536)
+        second_bytes = second.read(65536)
+        if first_bytes != second_bytes:
+            return False
+        if not first_bytes:
+            return True
 
-		if firstBytes == b"" and secondBytes == b"":
-			break
 
-	return True
+def index_entries(archive, include):
+    """Reject ambiguous names rather than silently selecting one ZIP entry."""
+    entries = {}
+    for info in archive.infolist():
+        if not include(info.filename):
+            continue
+        if info.filename in entries:
+            raise ValueError(f"Duplicate archive entry: {info.filename}")
+        entries[info.filename] = info
+    return entries
+
 
 def compare(first, second):
-	FILES_TO_IGNORE = ["META-INF/MANIFEST.MF", "META-INF/CERT.RSA", "META-INF/CERT.SF"]
+    with ZipFile(first, "r") as first_zip, ZipFile(second, "r") as second_zip:
+        first_entries = index_entries(first_zip, lambda name: name not in FILES_TO_IGNORE)
+        second_entries = index_entries(second_zip, lambda name: name not in FILES_TO_IGNORE)
+        if "AndroidManifest.xml" not in first_entries or "AndroidManifest.xml" not in second_entries:
+            raise ValueError("APK manifest is missing from one or both archives")
 
-	firstZip = ZipFile(first, 'r')
-	secondZip = ZipFile(second, 'r')
+        for name in sorted(first_entries.keys() - second_entries.keys()):
+            print(f"file {name} not found in second APK")
+            return False
+        for name in sorted(second_entries.keys() - first_entries.keys()):
+            print(f"file {name} not found in first APK")
+            return False
+        for name, first_info in first_entries.items():
+            second_info = second_entries[name]
+            if first_info.file_size != second_info.file_size:
+                print(f"APK file {name} does not match")
+                return False
+            with first_zip.open(first_info) as first_file, second_zip.open(second_info) as second_file:
+                if not compareFiles(first_file, second_file):
+                    print(f"APK file {name} does not match")
+                    return False
+    return True
 
-	firstList = list(filter(lambda firstInfo: firstInfo.filename not in FILES_TO_IGNORE, firstZip.infolist()))
-	secondList = list(filter(lambda secondInfo: secondInfo.filename not in FILES_TO_IGNORE, secondZip.infolist()))
 
-	if len(firstList) != len(secondList):
-	    print("APKs has different amount of files (%d != %d)" % (len(firstList), len(secondList)))
-	    return False
+def main(args=None):
+    args = sys.argv[1:] if args is None else args
+    if len(args) != 2:
+        print("Usage: apkdiff <pathToFirstApk> <pathToSecondApk>", file=sys.stderr)
+        return 2
+    try:
+        matched = compare(*args)
+    except (OSError, BadZipFile, ValueError, RuntimeError, EOFError, zlib.error) as error:
+        print(f"Unable to compare APKs: {error}", file=sys.stderr)
+        return 2
+    print("APKs are the same!" if matched else "APKs are different!")
+    return 0 if matched else 1
 
-	for firstInfo in firstList:
-		found = False
-		for secondInfo in secondList:
-			if firstInfo.filename == secondInfo.filename:
-				found = True
-				firstFile = firstZip.open(firstInfo, 'r')
-				secondFile = secondZip.open(secondInfo, 'r')
 
-				if compareFiles(firstFile, secondFile) != True:
-					print("APK file %s does not match" % firstInfo.filename)
-					return False
-
-				secondList.remove(secondInfo)
-				break
-
-		if found == False:
-			print("file %s not found in second APK" % firstInfo.filename)
-			return False
-
-	if len(secondList) != 0:
-		for secondInfo in secondList:
-			print("file %s not found in first APK" % secondInfo.filename)
-		return False
-
-	return True
-
-if __name__ == '__main__':
-	if len(sys.argv) != 3:
-		print("Usage: apkdiff <pathToFirstApk> <pathToSecondApk>")
-		sys.exit(1)
-
-	if sys.argv[1] == sys.argv[2] or compare(sys.argv[1], sys.argv[2]) == True:
-		print("APKs are the same!")
-	else:
-		print("APKs are different!")
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,29 @@
+name: APK artifact comparison tests
+
+on:
+  pull_request:
+    paths:
+      - 'apkdiff.py'
+      - 'apkfrombundle.py'
+      - 'tests/test_artifact_comparison.py'
+      - '.github/workflows/artifact-checks.yml'
+  push:
+    branches: [master]
+    paths:
+      - 'apkdiff.py'
+      - 'apkfrombundle.py'
+      - 'tests/test_artifact_comparison.py'
+      - '.github/workflows/artifact-checks.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p 'test_artifact_comparison.py' -v
